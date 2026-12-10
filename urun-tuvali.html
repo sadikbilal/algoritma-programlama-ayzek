@@ -232,7 +232,7 @@
   function checks() {
     var pr = v('problem'), mv = v('mvp'), has = function (x) { return x.length > 0; };
     setChk('k1', [
-      [has(pr) ? /\d/.test(pr) : null, 'Problem ölçülebilir mi? (sayı, süre ya da sıklık içermeli)'],
+      [has(pr) ? /\d/.test(v('kim') + v('durum') + pr + v('sonuc')) : null, 'Problem ölçülebilir mi? (cümlede sayı, süre ya da sıklık olmalı)'],
       [has(v('kim')) ? !/herkes|insanlar|kullanıcılar$/i.test(v('kim')) : null, '"Kim" belirli mi? ("herkes" olmamalı)']
     ]);
     setChk('k2', [
