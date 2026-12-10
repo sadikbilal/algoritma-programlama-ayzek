@@ -1,135 +1,119 @@
 # Sahne akışı: tane tane, nereden nereye (14:00)
 
-Bu dosya `YARIN_KISA_REHBER.md`'nin ayrıntılı hâli. Ne söyleyeceksin, neye basacaksın, nereye geçeceksin.
+Bu sürümde **öğrenciler kendi ürünlerini kendi AI ajanlarıyla yapıyor**. Sen bir kez gösteriyorsun, sonra onlar yapıyor.
+
+Sunum dosyası: `Fikirden_Ureune_Algoritma_ve_Programlama_v2.pptx` (27 slayt görünür, 20 gizli, silinmedi).
+Ekrandaki numara **1, 2, 3, 4, 7, 8, 9...** diye atlar, normal.
 
 ## 0. Hazırlık (13:15–13:50)
 
-**Üç pencere aç, bu sırayla (Alt+Tab ile gezeceksin):**
+**Üç pencere, Alt+Tab ile geç:**
 
 | # | Pencere | Hazır hâli |
 |---|---|---|
-| 1 | **Sunum** (PowerPoint) | `Fikirden_Ureune_Algoritma_ve_Programlama.pptx` açık. Slayt 1'de. **Slayt gösterisini şimdi başlatma**, yansıtmadan hemen önce F5. |
-| 2 | **Tarayıcı** | `https://sadikbilal.github.io/algoritma-programlama-ayzek/urun-tuvali.html` açık. Önce **Örnek doldur** de, sayfanın çalıştığını gör, sonra **Hepsini temizle**. |
-| 3 | **Terminal** | `cd` ile `...\algoritma-programlama-sunum-ayzek\yorum-analizi` içinde. Yazı tipini büyüt (Ctrl + artı). |
+| 1 | Sunum | Slayt 1'de. Slayt gösterisini yansıtmadan hemen önce F5 ile başlat. |
+| 2 | Tarayıcı | `sadikbilal.github.io/algoritma-programlama-ayzek/urun-tuvali.html`. Önce **Örnek doldur** de, çalıştığını gör, sonra **Hepsini temizle**. |
+| 3 | Terminal | `yorum-analizi` klasöründe, yazı tipi büyük (Ctrl + artı). |
 
 **Dört kontrol:**
-1. Terminalde `agy` yazınca ajan açılıyor mu? (Açılmıyorsa Bölüm 6'daki yedek plan.)
-2. `cd ..` ile proje köküne çık, `python hazirlik/analiz.py veri/yorumlar.csv` çalıştır: **62 / 28 / 10** görmelisin. Sonra tekrar `cd yorum-analizi`.
-3. Yansıtmayı dene: ekran çoğaltma, çözünürlük, ses gerekmiyor.
-4. Telefonda QR sayfasını aç. Sınıfa girenler tarasın diye slayt 2 ekranda dursun.
-
-**Slayt numarası notu:** 20 slayt gizli. Sunum sırasında alttaki numara **1, 2, 3, 4, 7, 8, 9...** diye atlar. Bu normal.
+1. Kendi ajanın açılıyor mu? (`agy` / `claude` / `codex`)
+2. `cd ..` ile proje köküne çık: `python hazirlik/analiz.py veri/yorumlar.csv` → **62 / 28 / 10**. Sonra tekrar `cd yorum-analizi`.
+3. Yansıtma çalışıyor mu?
+4. Telefonla QR sayfasını aç, 2. adımda ajan seçeneklerini gör.
 
 ---
 
-## 1. Açılış: 14:00–14:11
+## 1. Açılış: 14:00–14:10
 
-| Ne | Nasıl |
+| Slayt | Ne yaparsın |
 |---|---|
-| **Slayt 1 → 2** | Giriş sırasında slayt 2 (QR) ekranda. "QR'ı tarayanlar Python'u kontrol etsin." |
-| **Slayt 3** | "Kod yazmak ürün üretmek değildir." Dur. "AI kodu saniyeler içinde yazıyor. Peki ürünü kim çıkarıyor?" Cevap: sen. |
-| **Slayt 4** | BUG-01..05'i oku, her birinde el kaldırt. "Bugün her birine bir araç vereceğim." |
-| **Slayt 7** | 7 aşamalı harita. "Başı ve sonu sende, ortasını AI hızlandırır." |
-| **Slayt 8** | Rota. "Yarısından fazlasında siz yapıyorsunuz." Sonunda söyle: "Bitirdiğinizde elinizde tuval, 5 görev, 3 kırıcı girdi ve ilk görev olacak." |
+| **1 → 2** | Giriş sırasında slayt 2 (QR) açık. "Python ve ajanını kontrol edenler hazır." Ajanı olmayanlara: "Yanındakiyle ikili." |
+| **3** | "Kod yazmak ürün üretmek değildir." Dur. "AI kodu saniyeler içinde yazıyor. Peki ürünü kim çıkarıyor?" |
+| **4** | BUG-01..05'i oku, her birinde el kaldırt. |
+| **7** | 7 aşamalı harita. "Başı ve sonu sende, ortasını AI hızlandırır." |
+| **8** | Rota. "Bugün **iki atölye** var, ikisinde de siz yapıyorsunuz. Sonunda kendi ürününüzün çalışan ilk sürümü ekranınızda olacak." |
 
----
+## 2. Problem ve MVP: 14:10–14:22
 
-## 2. Problem ve MVP: 14:11–14:25
-
-| Ne | Nasıl |
+| Slayt | Ne yaparsın |
 |---|---|
-| **Slayt 9** | Bölüm 01. "Ürün, bir problemin çözümüdür." |
-| **Slayt 11** | A / B / C oylaması. Elle oyla. Sor: "B'yi iyi yapan ne?" (kim + durum + sayı). |
-| **Slayt 12** | 4 boşluk: KİM, DURUM, PROBLEM, SONUÇ. B cümlesini parçala. |
-| **Slayt 13** | Kötü, daha iyi, iyi. "Test: 10 saniyede anlaşılıyor mu?" |
-| **Slayt 15** | MVP: kaykay, araba değil. "Az ama çalışan." |
-| **Slayt 16** | İçerde / sonra. "Senin projende hangisi sonra?" |
+| **9** | Bölüm 01. "Ürün, bir problemin çözümüdür." |
+| **11** | A / B / C oylaması. "B'yi iyi yapan ne?" (kim + durum + sayı) |
+| **12** | 4 boşluk: KİM, DURUM, PROBLEM, SONUÇ. |
+| **13** | Kötü → daha iyi → iyi. "10 saniyede anlaşılıyor mu?" |
+| **15** | MVP: kaykay, araba değil. |
+| **16** | İçerde / sonra. "Senin projende hangisi sonra?" |
 
----
+## 3. ATÖLYE 1: tuval (14:22–14:35)
 
-## 3. ATÖLYE 1: 14:25–14:38 (en önemli kısım)
-
-**Geçiş:**
-1. **Slayt 19**'u göster (13:00 sayacı, 5 adım).
-2. Öğrencilere söyle: "QR sayfasından ya da bu adresten tuvali açın." Adres slaytta yok, bu yüzden **Alt+Tab ile tarayıcıya (pencere 2) geç**. Ekranda tuval açık dursun. Adresi tahtaya yaz ya da söyle: `sadikbilal.github.io/algoritma-programlama-ayzek`, sayfadan "Ürün tuvalini aç".
+1. **Slayt 19** (13:00 sayacı).
+2. **Alt+Tab → tarayıcı (tuval)**. Adresi söyle/tahtaya yaz: `sadikbilal.github.io/algoritma-programlama-ayzek` → "Ürün tuvalini aç".
 3. İkili çalışsınlar: biri yazar, diğeri "neden?" diye sorar.
+4. Masaları gezerken sor: "Problemde sayı var mı? MVP tek cümle mi? Kimin derdi?"
+5. 2–3 ikili cümlesini sesli okusun. **Sunuma dön.**
 
-**Masaları gezerken sor:**
-- "Problem cümlende sayı var mı?"
-- "MVP tek cümle mi? İçinde 've' kaç tane?"
-- "Kimin derdi? Adını söyleyebilir misin?"
+**Önemli:** Ürünleri **küçük ve Python ile yapılabilir** olsun. "Mobil uygulama", "web sitesi" yazanlara: "MVP'yi terminalde çalışan bir programa indirge."
 
-**13. dakikada:** 2–3 ikiliyi cümlelerini sesli okutarak bitir. **Sunuma dön: Alt+Tab → pencere 1.**
+## 4. Plan: 14:35–14:40
 
----
-
-## 4. Plan: 14:38–14:46
-
-| Ne | Nasıl |
+| Slayt | Ne yaparsın |
 |---|---|
-| **Slayt 22** | Solda kötü görevler, sağda iyi olanlar. Her kötü görev için sor: "Bunu bitirdiğimi nasıl anlarım?" |
-| **Slayt 23** | "Yorum analizcisi yap" → 5 küçük görev, her birinde test. "Testini yazamıyorsan görev büyüktür." |
-| **Atölye (2 dk)** | **Alt+Tab → tuval.** Herkes backlog bölümüne 5 görev yazsın. **Sonra sunuma dön.** |
+| **22** | İyi görev: tek cümle, tek çıktı. |
+| **23** | Büyük görev → 5 küçük görev, her birinde test. |
+| **Alt+Tab → tuval** | 2 dk: backlog'a 5 görev yazsınlar. **Sunuma dön.** |
 
-## 5. Mola: 14:46–14:51
+## 5. Mola: 14:40–14:45
 
-**Slayt 24** (5:00). Bu sırada:
-1. **Terminalde (pencere 3):** `agy` ile ajanı aç, çalıştığını gör.
-2. **Tuvalde (pencere 2):** **Örnek doldur** de, sayfa hazır dursun. (Demoda brief'i buradan kopyalayacaksın.)
+**Slayt 24.** Bu sırada terminalde ajanı aç. Tuvalde **Örnek doldur** de.
 
----
+## 6. Demo: 14:45–14:50 (5 dk, öğrenciler sadece izler)
 
-## 6. Üret: 14:51–15:06
-
-| Ne | Nasıl |
+| Slayt | Ne yaparsın |
 |---|---|
-| **Slayt 28** | "İyi istek = tuvalin = brief'in." Görev, Girdi, Çıktı, Kısıt, Bitti. Üç kural: tek görev, önce plan, kabul ölçütü ver. |
-| **Slayt 32** | **Canlı demo.** Ekranda 6 adımlık liste var. Sunumu bırak, adımlar: |
+| **28** | İyi istek: Görev, Girdi, Çıktı, Kısıt, Bitti. Üç kural: tek görev, önce plan, kabul ölçütü. |
+| **32** | Demo. **Alt+Tab → tuval:** "AI brief'ini kopyala". **→ terminal:** ajanı aç, yapıştır, sona ekle "Önce plan yaz, ben onaylamadan kod yazma." Planı sesli oku, onayla, 1. görevi yazdır, çalıştır. |
 
-**Demo adımları (8 dk):**
-1. **Alt+Tab → tuval.** **"AI brief'ini kopyala"** düğmesine bas ("Brief kopyalandı" görünür).
-2. **Alt+Tab → terminal.** `agy` açıksa: brief'i yapıştır (Ctrl+V), yazının sonuna ekle: **"Önce plan yaz, ben onaylamadan kod yazma."**
-3. Ajan planı yazınca **sesli oku**: "Mantıklı mı? Kapsam dışına çıkıyor mu?" Onayla.
-4. İlk görevi yazdırsın, çalıştır, çıktıyı oku.
-5. `git init`, `git add .`, `git commit -m "csv oku"` (Git yoksa söyleyerek geç).
-6. **Alt+Tab → sunum.**
+**Ajan açılmazsa:** `cd ..` → `python hazirlik/analiz.py veri/yorumlar.csv`, "ajan yazdı diyelim". Anlatım aynı.
 
-**Ajan açılmıyorsa (yedek plan):** Terminalde `cd ..`, sonra `python hazirlik/analiz.py veri/yorumlar.csv` çalıştır. "Bunu ajan yazdı diyelim." Anlatım aynı kalır. Çünkü ders ajanda değil, brief'te ve doğrulamada.
+## 7. ATÖLYE 2: kendi ürünün (14:50–15:12) **en önemli 22 dk**
 
----
+**Slayt 33** (22:00 sayacı). Öğrenci kendi bilgisayarında:
 
-## 7. Doğrula: 15:06–15:18
+| Dk | Öğrenci | Sen |
+|---|---|---|
+| 0–3 | Tuvalden **AI brief'ini kopyala**, ajanı **proje klasöründe** aç (`mkdir urunum`, `cd urunum`), yapıştır | Ajan açılmayanları ikili yap |
+| 3–6 | **Önce plan** yazdırsın, oku, onayla | Masaları gez: "Plan senin tuvaline uyuyor mu?" |
+| 6–14 | **Görev 1**: yazdır, çalıştır, çıktıyı oku | "Bir seferde tek görev" hatırlat |
+| 14–18 | Çalışıyorsa **commit**, sonra görev 2 | Git yoksa commit'i atla |
+| 18–22 | Yanındakine göster ve anlat | 2–3 kişiyi sesli anlattır |
 
-| Ne | Nasıl |
+**Sık sorunlar:**
+| Gördüğün | Söyleyeceğin |
 |---|---|
-| **Slayt 34** | "Çalıştı. Peki doğru mu?" 62/28/10 var. Sor: "Bu sonuca güvenir misiniz?" |
-| **Slayt 36** | Kırma yarışı. **Önce kâğıda** 3 kırıcı girdi yazsınlar (2 dk). Sonra paketten dosyaları denesinler (4 dk). |
-| **Terminal** | Proje kökünde (`cd ..`). Sen de göster: |
+| Ajan çok şey yazdı, çalışmıyor | "Görev 1'i daha küçük yaz. Sadece X'i yap." |
+| Hata mesajı | "İlk satırı oku, ajana ver: ne yaptım, ne bekledim, ne oldu." |
+| Ajan açılmıyor | "Yanındakiyle ikili. Biri yazdırır, diğeri doğrular." |
+| Proje çok büyük | "MVP'yi tek akışa indir." |
 
-```
-python hazirlik/analiz.py veri/bos.csv        # ZeroDivisionError (çöker)
-python hazirlik/analiz.py veri/turkce.csv     # 1 olumlu / yanlış (yalan söyler)
-python hazirlik/analiz.py veri/buyuk.csv      # ~30 sn (yavaş)
-python hazirlik/analiz_duzeltilmis.py veri/buyuk.csv   # ~1 sn
-```
-Windows'ta Türkçe bozulursa başına `python -X utf8` ekle.
+## 8. Kırma yarışı: 15:12–15:22 (10 dk, kendi ürününü kırar)
 
-| Ne | Nasıl |
+| Slayt | Ne yaparsın |
 |---|---|
-| **Slayt 37** | "Çöken program dürüsttür. Yanlış söyleyen program güveni çalar." `turkce.csv` 7 yerine 1 dedi, hata vermedi. |
+| **35** | "Çalıştı. Peki doğru mu?" |
+| **37** | Her öğrenci **tuvaldeki 3 kırıcı girdiyi** kendi ürününde dener. Hata bulunca **ajana verir, önce "neden oldu?" diye sorar, düzelttirir, aynı girdiyle tekrar dener.** |
+| **38** | Çıkarım: çöken dürüsttür, yanlış söyleyen tehlikelidir, yavaş ölçekte patlar. |
 
----
+**Ürünü çalışmayanlar için yedek:** `ogrenci_paketi.zip` içindeki `veri/` dosyalarını `analiz.py` ile denesinler (`bos.csv` çöker, `turkce.csv` yanlış söyler, `buyuk.csv` yavaş). Cevaplar: `OGRETMEN_CEVAP_ANAHTARI.md`.
 
-## 8. Yayınla + kapanış: 15:18–15:30
+## 9. Yayınla ve kapanış: 15:22–15:30
 
-| Ne | Nasıl |
+| Slayt | Ne yaparsın |
 |---|---|
-| **Slayt 40** | Repo = vitrin. README, commit geçmişi, demo, bilinen sınırlar. |
-| **Slayt 42** | 30 günlük yol haritası. "Her hafta sonu 1 commit, 1 ekran görüntüsü." |
-| **Alt+Tab → tuval** | Hafta 1–4 alanlarını doldursunlar (1–2 dk). Ardından **"README.md indir"** gösterip sunuma dön. |
-| **Slayt 44** | Bu akşam: 3 adım, 30 dk. |
-| **Slayt 45** | Çıkış bileti: 3 soruyu yanındakine anlat, sonra 4 kutu say (tuval, 5 görev, 3 kırıcı girdi, ilk görev). |
-| **Slayt 46** | Kapanış, QR. "Şimdi sıra sende." |
+| **41** | Repo = vitrin. README, commit, demo, bilinen sınırlar. |
+| **43** | 30 günlük yol haritası. Tuvalde hafta alanlarını doldur. **"README.md indir"** göster. |
+| **45** | Bu akşam 3 adım. |
+| **46** | Çıkış bileti: 3 soru + 4 kutu (tuval, 5 görev, **çalışan ürün**, 3 kırıcı girdi). |
+| **47** | Kapanış, QR. |
 
 ---
 
@@ -137,19 +121,15 @@ Windows'ta Türkçe bozulursa başına `python -X utf8` ekle.
 
 | Sorun | Çözüm |
 |---|---|
-| 5 dk geç | Slayt 37 ve 40'ı tek cümleyle geç. |
-| 10 dk geç | Slayt 42'yi de atla, "hafta planını tuvalde bu akşam doldurun" de. |
-| Atölye uzuyor | **Kısaltma.** Demo'yu 5 dakikaya çek. |
+| 5 dk geç | Slayt 38 ve 41'i tek cümleyle geç. |
+| 10 dk geç | Demoyu 3 dk'ya indir. Atölye 2'yi **kısaltma**. |
+| Ajan kurulumu sınıfı yavaşlatıyor | Atölye 1'i bitirirken kuramayanı ikiliye ver. |
 
-## Hiçbir şey çalışmazsa
-Tuval ve sunum yeter. Öğrenciler tuvali tarayıcıda doldurur, sen kırma yarışını terminalden yaparsın. Ajan olmadan da ders aynı.
-
-## Hızlı özet: nereden nereye
+## Hızlı özet
 
 ```
-SUNUM (1-16)  →  Alt+Tab TUVAL (atölye 13 dk)  →  SUNUM (22-23)
-   →  TUVAL (backlog 2 dk)  →  SUNUM (24 mola)
-   →  SUNUM (28, 32)  →  TUVAL (brief kopyala)  →  TERMİNAL (ajan, demo)
-   →  SUNUM (34, 36, 37)  →  TERMİNAL (kırma)  →  SUNUM (40, 42)
-   →  TUVAL (hafta planı)  →  SUNUM (44, 45, 46)
+SUNUM (1–16) → TUVAL (atölye 1) → SUNUM (22–23) → TUVAL (backlog)
+→ MOLA → SUNUM (28, 32) → TUVAL (brief kopyala) → TERMİNAL (demo)
+→ SUNUM (33) → ÖĞRENCİLER KENDİ AJANLARIYLA (22 dk)
+→ SUNUM (35, 37, 38) → ÖĞRENCİLER KIRAR → SUNUM (41, 43) → TUVAL → SUNUM (45–47)
 ```

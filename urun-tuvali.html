@@ -260,6 +260,7 @@
     var kir = list('kir', 3); if (kir.length) { out.push('Bu girdilerde çökmemeli ya da doğru davranmalı:'); kir.forEach(function (k) { out.push('- ' + k); }); }
     var g = list('bl', 5); if (g.length) { out.push('Görev listesi (sırayla):'); g.forEach(function (k, i) { out.push((i + 1) + '. ' + k); }); }
     out.push('');
+    out.push('Teknik: Python 3 kullan, mümkünse tek dosya, ek kütüphane kurdurma. Başlangıç seviyesindeyim, kodu kısa ve okunur tut.');
     out.push('Kurallar: Bir seferde yalnızca bir görev yap. Önce kısa bir plan yaz ve onayımı bekle. Her adımdan sonra nasıl çalıştıracağımı ve test edeceğimi söyle. Kapsam dışı maddelere dokunma.');
     return out.join('\n');
   }

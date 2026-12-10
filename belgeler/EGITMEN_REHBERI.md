@@ -1,5 +1,7 @@
 # Eğitmen Rehberi: Fikirden Ürüne (90 dk)
 
+> **Güncel akış ve slayt numaraları için `SAHNE_AKISI.md`'ye bak.** Aşağıdaki dakika tablosu eski sürüm, yalnız hedefler ve atölye ipuçları geçerli.
+
 ## Büyük fikir
 
 Birinci sınıflar kod yazmayı değil, **ne üreteceklerini, nasıl üreteceklerini ve kendilerini nasıl yönlendireceklerini** bilmiyor. Bu oturum onlara bir **ürün yolculuğu haritası** ve her aşama için **tek bir araç** veriyor:
