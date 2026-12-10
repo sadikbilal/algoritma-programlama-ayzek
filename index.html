@@ -3,114 +3,259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Algoritma ve Programlama · Başlangıç Paketi</title>
-<meta name="description" content="Algoritma ve Programlama eğitimi için kurulum kontrolü, örnek dosyalar ve görev kartları.">
+<title>Fikirden Ürüne · Başlangıç Paketi</title>
+<meta name="description" content="Fikirden Ürüne eğitimi için hazırlık rehberi: kurulum kontrolü, örnek dosyalar, ürün tuvali ve sözlük.">
 <style>
-  :root { --ink:#0e1330; --panel:#171f42; --bg:#f3f5fb; --violet:#6556e8; --lime:#c6f068; --orange:#ff7a4f; --gray:#5b6482; --soft:#c9cee6; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
-  header { background:var(--ink); color:#fff; padding:36px 20px 40px; }
-  .wrap { max-width:760px; margin:0 auto; }
-  .eyebrow { color:var(--lime); font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
-  h1 { font-size:clamp(26px,5vw,38px); line-height:1.15; margin:10px 0 8px; }
-  header p { color:var(--soft); margin:0; font-size:17px; }
-  main { padding:24px 20px 60px; }
-  .card { background:#fff; border-radius:16px; padding:22px; margin:0 0 18px; box-shadow:0 2px 10px rgba(27,34,80,.10); }
-  .step { display:flex; gap:14px; align-items:center; margin:0 0 12px; }
-  .num { flex:none; width:38px; height:38px; border-radius:50%; background:var(--violet); color:#fff; font-weight:800; display:grid; place-items:center; }
-  h2 { font-size:21px; margin:0; }
-  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px; }
-  .tab { border:2px solid var(--soft); background:#fff; border-radius:999px; padding:8px 16px; font:inherit; font-weight:700; cursor:pointer; color:var(--ink); }
-  .tab[aria-selected="true"] { background:var(--violet); border-color:var(--violet); color:#fff; }
+  :root { --bg:#070a1a; --s1:#0f1530; --s2:#171f45; --ln:#2a3566; --tx:#f4f6ff; --mu:#9aa5cf; --soft:#c3caea; --lime:#c6f068; --cyan:#3de0f5; --vio:#8c7cff; --ora:#ff7a4f; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--tx); line-height:1.6; font-size:17px;
+    background-image:radial-gradient(circle at 85% -5%, rgba(140,124,255,.30), transparent 42%), radial-gradient(circle at -5% 35%, rgba(61,224,245,.10), transparent 40%); background-attachment:fixed; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  .mono, code, pre, .eyebrow, .tag { font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace; }
+  a { color:var(--cyan); }
+  nav.top { position:sticky; top:0; z-index:5; background:rgba(7,10,26,.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--ln); }
+  nav.top .wrap { display:flex; gap:4px 18px; overflow-x:auto; padding-top:10px; padding-bottom:10px; white-space:nowrap; font-size:14px; }
+  nav.top a { color:var(--mu); text-decoration:none; font-weight:600; }
+  nav.top a:hover { color:var(--lime); }
+  .hero { padding:46px 0 30px; }
+  .eyebrow { color:var(--lime); font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+  h1 { font-size:clamp(34px,7vw,56px); line-height:1.05; margin:12px 0 14px; letter-spacing:-.02em; }
+  h1 em { color:var(--lime); font-style:normal; }
+  .lead { font-size:19px; color:var(--soft); max-width:60ch; margin:0 0 22px; }
+  .stages { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 6px; }
+  .tag { font-size:12px; font-weight:700; padding:6px 11px; border-radius:99px; border:1px solid currentColor; letter-spacing:.06em; }
+  .t1{color:var(--ora)} .t2{color:var(--cyan)} .t3{color:var(--vio)} .t4{color:var(--lime)} .t5{color:var(--ora)} .t6{color:var(--cyan)} .t7{color:var(--vio)}
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+  .btn { display:inline-block; background:var(--lime); color:#070a1a; font-weight:800; text-decoration:none; padding:14px 22px; border-radius:12px; font-size:16px; border:0; cursor:pointer; font-family:inherit; }
+  .btn.alt { background:var(--s2); color:var(--tx); border:1px solid var(--ln); }
+  .btn:focus-visible, .tab:focus-visible, .copy:focus-visible, summary:focus-visible, input:focus-visible { outline:3px solid var(--vio); outline-offset:2px; }
+  section { margin:46px 0; scroll-margin-top:60px; }
+  h2 { font-size:clamp(24px,4.5vw,32px); line-height:1.15; margin:0 0 8px; letter-spacing:-.01em; }
+  h2 em { color:var(--lime); font-style:normal; }
+  .sub { color:var(--mu); margin:0 0 20px; max-width:62ch; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .card { background:var(--s1); border:1px solid var(--ln); border-radius:16px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--soft); font-size:15.5px; }
+  .card .k { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; display:block; }
+  .c-lime{color:var(--lime)} .c-cyan{color:var(--cyan)} .c-vio{color:var(--vio)} .c-ora{color:var(--ora)}
+  .hl { border-color:var(--lime); }
+  /* timeline */
+  .tl { list-style:none; margin:0; padding:0; border-left:2px solid var(--ln); margin-left:8px; }
+  .tl li { position:relative; padding:0 0 20px 26px; }
+  .tl li::before { content:""; position:absolute; left:-8px; top:6px; width:14px; height:14px; border-radius:50%; background:var(--bg); border:3px solid var(--c,var(--lime)); }
+  .tl b { display:block; font-size:17px; }
+  .tl span { color:var(--mu); font-size:15px; }
+  .tl .m { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--c,var(--lime)); font-weight:700; letter-spacing:.06em; }
+  /* check */
+  .chk { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  .chk li { display:flex; gap:14px; align-items:flex-start; background:var(--s1); border:1px solid var(--ln); border-radius:14px; padding:14px 16px; }
+  .chk input { flex:none; width:24px; height:24px; accent-color:var(--lime); margin-top:2px; }
+  .chk label { cursor:pointer; }
+  .chk small { display:block; color:var(--mu); font-size:14px; }
+  .prog { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--lime); margin:0 0 12px; }
+  /* steps */
+  .step { background:var(--s1); border:1px solid var(--ln); border-radius:18px; padding:22px; margin:0 0 16px; }
+  .sh { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .num { flex:none; width:40px; height:40px; border-radius:50%; background:var(--lime); color:#070a1a; font-weight:800; display:grid; place-items:center; }
+  .step h3 { margin:0; font-size:21px; }
+  .why { color:var(--mu); font-size:15px; margin:0 0 14px 54px; }
+  @media(max-width:600px){ .why { margin-left:0; } }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px; }
+  .tab { border:1px solid var(--ln); background:var(--s2); border-radius:99px; padding:8px 16px; font:inherit; font-weight:700; cursor:pointer; color:var(--soft); font-size:15px; }
+  .tab[aria-selected="true"] { background:var(--lime); border-color:var(--lime); color:#070a1a; }
   .pane[hidden] { display:none; }
-  pre { background:var(--panel); color:#fff; border-radius:12px; padding:14px 16px; overflow-x:auto; margin:10px 0; font-size:15px; position:relative; }
-  code { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; }
-  .g { color:var(--lime); } .m { color:#9aa3c0; }
-  .btn { display:inline-block; background:var(--lime); color:var(--ink); font-weight:800; text-decoration:none; padding:14px 22px; border-radius:12px; font-size:17px; }
-  .btn:focus-visible, .tab:focus-visible, .copy:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
-  .copy { position:absolute; top:8px; right:8px; border:0; border-radius:8px; padding:5px 10px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; background:var(--soft); color:var(--ink); }
-  .note { background:#e9e6ff; border-radius:12px; padding:12px 14px; margin:12px 0 0; font-size:15px; }
-  .ok { background:#eef9cf; }
-  .warn { background:#ffe6dc; }
-  ul { margin:8px 0 0; padding-left:20px; }
-  a { color:var(--violet); font-weight:600; }
-  footer { text-align:center; color:var(--gray); font-size:13px; padding:0 20px 36px; }
+  pre { background:#05071a; border:1px solid var(--ln); color:#fff; border-radius:12px; padding:16px; padding-right:90px; overflow-x:auto; margin:10px 0; font-size:15px; position:relative; }
+  pre.out { padding-right:16px; color:var(--soft); }
+  code { font-size:.92em; color:var(--lime); }
+  pre code { color:inherit; font-size:inherit; }
+  .g { color:var(--lime); } .m2 { color:#7f8bb8; }
+  .copy { position:absolute; top:8px; right:8px; border:0; border-radius:8px; padding:6px 11px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; background:var(--s2); color:var(--tx); border:1px solid var(--ln); }
+  .note { border-radius:12px; padding:12px 14px; margin:12px 0 0; font-size:15px; border:1px solid; }
+  .ok { background:rgba(198,240,104,.08); border-color:rgba(198,240,104,.4); }
+  .warn { background:rgba(255,122,79,.08); border-color:rgba(255,122,79,.4); }
+  .step p { margin:8px 0; }
+  /* faq */
+  details { background:var(--s1); border:1px solid var(--ln); border-radius:14px; margin:0 0 10px; }
+  summary { cursor:pointer; padding:15px 18px; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  summary::after { content:"+"; color:var(--lime); font-family:ui-monospace,monospace; font-size:20px; line-height:1; }
+  details[open] summary::after { content:"−"; }
+  summary::-webkit-details-marker { display:none; }
+  details > div { padding:0 18px 16px; color:var(--soft); font-size:15.5px; }
+  details > div p { margin:6px 0; }
+  dl { margin:0; display:grid; gap:10px; }
+  dl > div { background:var(--s1); border:1px solid var(--ln); border-radius:14px; padding:14px 18px; }
+  dt { font-weight:800; color:var(--lime); font-family:ui-monospace,Consolas,monospace; font-size:15px; }
+  dd { margin:4px 0 0; color:var(--soft); font-size:15.5px; }
+  footer { text-align:center; color:var(--mu); font-size:13px; padding:20px 20px 50px; border-top:1px solid var(--ln); margin-top:30px; }
+  .bignote { border:1px solid var(--vio); background:rgba(140,124,255,.10); border-radius:16px; padding:18px 20px; }
+  .bignote b { color:var(--lime); }
+  @media print { body { background:#fff; color:#000; } nav.top, .cta, .copy { display:none; } .card, .step, details, .chk li, dl>div { background:#fff; border-color:#999; } }
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="eyebrow">AYZEK · Algoritma ve Programlama</div>
-  <h1>Başlangıç paketi</h1>
-  <p>Eğitimde kendi bilgisayarında çalışacaksın. Aşağıdaki 3 adım yaklaşık 5 dakika sürer.</p>
+<nav class="top" aria-label="Sayfa bölümleri"><div class="wrap">
+  <a href="#ne">Bu eğitim ne?</a><a href="#akis">Akış</a><a href="#hazirlik">Hazırlık</a><a href="#kurulum">Kurulum</a><a href="#tuval">Ürün tuvali</a><a href="#sss">Sorun giderme</a><a href="#sozluk">Sözlük</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">AYZEK · Algoritma ve Programlama · 2026–2027</div>
+  <h1>Fikirden <em>Ürüne</em></h1>
+  <p class="lead">90 dakikada bir fikri nasıl ürüne çevireceğini öğreneceksin: neyi üreteceğine karar vermek, işi parçalara bölmek, AI ajanını yönetmek, ürünü kırıp doğrulamak ve yayınlamak. Kod satırı ezberletmeyeceğiz. Okulda zaten göreceksin.</p>
+  <div class="stages" aria-label="Yedi aşama">
+    <span class="tag t1">01 PROBLEM</span><span class="tag t2">02 TANIM</span><span class="tag t3">03 PLAN</span><span class="tag t4">04 ÜRET</span><span class="tag t5">05 DOĞRULA</span><span class="tag t6">06 YAYINLA</span><span class="tag t7">07 ÖĞREN</span>
+  </div>
+  <div class="cta">
+    <a class="btn" href="#hazirlik">Hazırlığa başla</a>
+    <a class="btn alt" href="urun-tuvali.html">Ürün tuvalini aç</a>
+  </div>
 </div></header>
 
 <main><div class="wrap">
 
-  <section class="card" aria-labelledby="s1">
-    <div class="step"><div class="num">1</div><h2 id="s1">Terminali aç ve Python'u kontrol et</h2></div>
+<section id="ne" aria-labelledby="ne-h">
+  <h2 id="ne-h">Bu eğitimde <em>ne yapacaksın?</em></h2>
+  <p class="sub">Birinci sınıfta en çok sorulan şey şu: "Kod yazmayı öğrendim, peki bir ürünü nasıl çıkarırım?" Bu eğitim tam olarak bu boşluğu dolduruyor.</p>
+  <div class="grid">
+    <div class="card"><span class="k c-ora">Karar vermeyi</span><h3>Ne üreteceğini seç</h3><p>Gerçek bir derdi bulup tek cümleyle yazacaksın. İlk sürümde neyin olacağına, neyin sonraya kalacağına karar vereceksin.</p></div>
+    <div class="card"><span class="k c-vio">Yönetmeyi</span><h3>İşi parçala, AI'yı yönet</h3><p>Büyük işi küçük görevlere böleceksin. Terminalde çalışan bir AI ajanına net bir brief verip çıktısını kontrol edeceksin. Yazan o, karar veren sensin.</p></div>
+    <div class="card"><span class="k c-lime">Doğrulamayı</span><h3>Çalıştı, doğru mu?</h3><p>AI'nın yazdığı programı bilerek bozacaksın. Çöken, yanlış söyleyen ve yavaş kalan hataları ayırt etmeyi öğreneceksin.</p></div>
+  </div>
+  <p style="margin:18px 0 0" class="bignote"><b>Eğitimin sonunda elinde olacaklar:</b> kendi projen için doldurulmuş bir <b>ürün tuvali</b>, <b>5 görevlik bir backlog</b>, <b>3 kırıcı girdi</b> ve <b>30 günlük bir yol haritası</b>. Hepsi senin projen için, sınıf için değil.</p>
+</section>
+
+<section id="akis" aria-labelledby="akis-h">
+  <h2 id="akis-h">Bugünün <em>akışı</em></h2>
+  <p class="sub">Toplam 90 dakika. Yarısından fazlasında sen yapıyorsun, ben anlatmıyorum.</p>
+  <ol class="tl">
+    <li style="--c:var(--ora)"><span class="m">0–12 DK</span><b>Açılış ve harita</b><span>Projeler neden yarıda kalır? 7 aşamalı ürün yolculuğunu göreceğiz.</span></li>
+    <li style="--c:var(--cyan)"><span class="m">12–22 DK</span><b>Problem ve tanım</b><span>İyi problem nasıl yazılır? MVP nedir? Hangi özellik içeride, hangisi dışarıda?</span></li>
+    <li style="--c:var(--lime)"><span class="m">22–37 DK · SEN</span><b>Atölye: kendi ürün tuvalini doldur</b><span>İkili çalışacaksın. Biri yazar, diğeri "neden?" diye sorar.</span></li>
+    <li style="--c:var(--vio)"><span class="m">37–47 DK</span><b>Plan ve mola</b><span>İşi 5 küçük göreve böl. Sonra 5 dakika ara.</span></li>
+    <li style="--c:var(--lime)"><span class="m">47–62 DK</span><b>Üret: canlı demo</b><span>Boş klasörden çalışan prototipe. AI ajanına tuvalinle nasıl brief verilir, birlikte göreceğiz.</span></li>
+    <li style="--c:var(--ora)"><span class="m">62–75 DK · SEN</span><b>Kırma yarışı</b><span>AI'nın yazdığı programı çökert. Önce kâğıda tahmin yaz, sonra dene.</span></li>
+    <li style="--c:var(--vio)"><span class="m">75–90 DK</span><b>Yayınla, öğren, kapat</b><span>README ve repo, 30 günlük yol haritası, takılınca ne yapılır, çıkış bileti.</span></li>
+  </ol>
+</section>
+
+<section id="hazirlik" aria-labelledby="haz-h">
+  <h2 id="haz-h">Gelmeden önce <em>hazırlık listesi</em></h2>
+  <p class="sub">Dört madde. İşaretlediklerin bu tarayıcıda kalır.</p>
+  <p class="prog" id="hp" aria-live="polite">0 / 4 hazır</p>
+  <ul class="chk">
+    <li><input type="checkbox" id="c1" data-c><label for="c1"><b>Bilgisayarım yanımda ve şarjlı</b><small>Telefonla yapılamaz. Windows, macOS ve Linux fark etmez.</small></label></li>
+    <li><input type="checkbox" id="c2" data-c><label for="c2"><b>Python 3 kurulu (aşağıdaki 1. adım)</b><small>Terminale <code>python --version</code> yazınca bir sürüm numarası çıkmalı.</small></label></li>
+    <li><input type="checkbox" id="c3" data-c><label for="c3"><b>Örnek paketi indirdim ve çalıştırdım (2. ve 3. adım)</b><small>Ekranda 62 / 28 / 10 sonucunu görmeliyim.</small></label></li>
+    <li><input type="checkbox" id="c4" data-c><label for="c4"><b>Aklımda bir dert var</b><small>Seni sinirlendiren, tekrar eden, çevrenin dert yandığı bir şey. Ürün fikri olması şart değil. Eğitimde birlikte şekillendireceğiz.</small></label></li>
+  </ul>
+  <div class="note ok" style="margin-top:14px"><b>Kurman gerekmeyenler:</b> AI aracı (eğitmen gösterecek), Node.js, Git, VS Code. Elindeki herhangi bir metin editörü yeterli.</div>
+</section>
+
+<section id="kurulum" aria-labelledby="kur-h">
+  <h2 id="kur-h">Kurulum: <em>3 adım, 5 dakika</em></h2>
+  <p class="sub">Amaç: bilgisayarının bir Python programını çalıştırabildiğinden emin olmak. Eğitimde bu zamanı kurulumla harcamayalım.</p>
+
+  <div class="step" aria-labelledby="s1">
+    <div class="sh"><div class="num">1</div><h3 id="s1">Terminali aç, Python'u kontrol et</h3></div>
+    <p class="why">Terminal, bilgisayara yazıyla komut verdiğin penceredir. AI ajanları da burada çalışıyor, o yüzden alışmakta fayda var.</p>
     <div class="tabs" role="tablist" aria-label="İşletim sistemi">
       <button class="tab" role="tab" id="t-win" aria-controls="p-win" aria-selected="false">Windows</button>
       <button class="tab" role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false">macOS</button>
       <button class="tab" role="tab" id="t-lin" aria-controls="p-lin" aria-selected="false">Linux</button>
     </div>
     <div class="pane" id="p-win" role="tabpanel" aria-labelledby="t-win" hidden>
-      <p>Başlat menüsünde <b>Terminal</b> veya <b>PowerShell</b> yaz ve aç. Sonra:</p>
+      <p>Başlat menüsünde <b>Terminal</b> ya da <b>PowerShell</b> yaz ve aç. Sonra bu komutu yaz, Enter'a bas:</p>
       <pre><code><span class="g">python</span> --version</code><button class="copy" data-copy="python --version">Kopyala</button></pre>
-      <p class="m" style="margin:0">Çalışmazsa şunu dene: <code>py --version</code></p>
+      <p class="m2" style="margin:0">Çalışmazsa şunu dene: <code>py --version</code></p>
     </div>
     <div class="pane" id="p-mac" role="tabpanel" aria-labelledby="t-mac" hidden>
-      <p><b>Cmd + Boşluk</b> tuşlarına bas, <b>Terminal</b> yaz ve aç. Sonra:</p>
+      <p><b>Cmd + Boşluk</b> tuşlarına bas, <b>Terminal</b> yaz ve aç. Sonra bu komutu yaz, Enter'a bas:</p>
       <pre><code><span class="g">python3</span> --version</code><button class="copy" data-copy="python3 --version">Kopyala</button></pre>
     </div>
     <div class="pane" id="p-lin" role="tabpanel" aria-labelledby="t-lin" hidden>
-      <p><b>Ctrl + Alt + T</b> ile terminali aç. Sonra:</p>
+      <p><b>Ctrl + Alt + T</b> ile terminali aç. Sonra bu komutu yaz, Enter'a bas:</p>
       <pre><code><span class="g">python3</span> --version</code><button class="copy" data-copy="python3 --version">Kopyala</button></pre>
     </div>
-    <div class="note ok">✔ <b>Python 3.x.x</b> gördüysen hazırsın.</div>
-    <div class="note warn">Görmediysen Python'u <a href="https://www.python.org/downloads/">python.org/downloads</a> adresinden kur. Windows'ta kurulumda <b>"Add python.exe to PATH"</b> kutusunu işaretle. Olmadı mı? Eğitimde yanındakiyle ikili çalışırsın, sorun değil.</div>
-  </section>
+    <p>Şuna benzer bir satır görmelisin:</p>
+    <pre class="out"><code>Python 3.12.4</code></pre>
+    <div class="note ok">✔ <b>Python 3</b> ile başlayan bir sürüm gördüysen bu adım tamam.</div>
+    <div class="note warn">Görmediysen Python'u <a href="https://www.python.org/downloads/">python.org/downloads</a> adresinden kur. Windows'ta kurulumda <b>"Add python.exe to PATH"</b> kutusunu işaretle, sonra terminali kapatıp yeniden aç. Olmadı mı? Eğitimde yanındakiyle ikili çalışırsın, sorun değil.</div>
+  </div>
 
-  <section class="card" aria-labelledby="s2">
-    <div class="step"><div class="num">2</div><h2 id="s2">Paketi indir</h2></div>
+  <div class="step" aria-labelledby="s2">
+    <div class="sh"><div class="num">2</div><h3 id="s2">Örnek paketi indir</h3></div>
+    <p class="why">Pakette, eğitimde "kıracağımız" küçük bir program ve test dosyaları var. Program yorumları olumlu, olumsuz ya da nötr diye sayıyor.</p>
     <p><a class="btn" href="ogrenci_paketi.zip" download>⬇ ogrenci_paketi.zip</a></p>
-    <p>Zip'i Masaüstü gibi bir yere <b>çıkar</b> (Windows: sağ tık → <i>Tümünü ayıkla</i>, macOS: çift tıkla).</p>
-    <p class="m" style="margin:0">İçinde: <code>analiz.py</code>, <code>veri/</code> klasörü, görev kartları.</p>
-  </section>
+    <p>Zip'i Masaüstü gibi bir yere <b>çıkar</b>. Windows: sağ tık → <i>Tümünü ayıkla</i>. macOS: çift tıkla. Çıkarmadan zip'in içinden çalıştırma, çalışmaz.</p>
+    <p class="m2" style="margin:0">İçinde: <code>analiz.py</code> (program), <code>veri/</code> (test dosyaları), görev kartları.</p>
+  </div>
 
-  <section class="card" aria-labelledby="s3">
-    <div class="step"><div class="num">3</div><h2 id="s3">Çalıştır</h2></div>
-    <p>Terminalde çıkardığın klasöre git ve programı çalıştır:</p>
-    <pre id="cmd"><code><span class="g">cd</span> Masaüstü/ogrenci_paketi
+  <div class="step" aria-labelledby="s3">
+    <div class="sh"><div class="num">3</div><h3 id="s3">Programı çalıştır</h3></div>
+    <p class="why">Önce <code>cd</code> ile klasöre gidiyorsun, sonra programı bir veri dosyasıyla çalıştırıyorsun.</p>
+    <pre><code><span class="g">cd</span> Masaüstü/ogrenci_paketi
 <span class="g">python</span> analiz.py veri/yorumlar.csv</code><button class="copy" data-copy="python analiz.py veri/yorumlar.csv">Kopyala</button></pre>
-    <p class="m" style="margin:0">macOS / Linux'ta <code>python3</code> yaz. Klasör adın farklıysa ona göre <code>cd</code> yap.</p>
+    <p class="m2" style="margin:0">macOS ve Linux'ta <code>python3</code> yaz. Klasör adın ya da yerin farklıysa ona göre <code>cd</code> yap. Windows'ta Masaüstü, "Desktop" olarak geçebilir.</p>
     <p>Şunu görmelisin:</p>
-    <pre><code>Toplam yorum: 100
+    <pre class="out"><code>Toplam yorum: 100
 Olumlu  : 62 (%62)
 Olumsuz : 28 (%28)
 Nötr    : 10 (%10)</code></pre>
-    <div class="note ok">✔ Bunu gördüysen hazırsın. Eğitimde bu programı <b>kırmaya</b> çalışacağız.</div>
-  </section>
+    <div class="note ok">✔ Bunu gördüysen hazırsın. Eğitimde bu programı <b>bozmaya</b> çalışacağız, şimdi bozma.</div>
+  </div>
+</section>
 
-  <section class="card" aria-labelledby="s4">
-    <div class="step"><div class="num">4</div><h2 id="s4">Ürün tuvalini aç</h2></div>
-    <p>Eğitimde <b>kendi projen</b> için bir ürün tuvali dolduracağız: problem, MVP, görev listesi. Sayfa yazdıklarını kaydeder ve AI ajanına verilecek brief'i senin için hazırlar.</p>
-    <p><a class="btn" href="urun-tuvali.html">Ürün tuvalini aç →</a></p>
-    <p class="m" style="margin:0">Şimdi doldurmana gerek yok. Eğitimde birlikte yapacağız.</p>
-  </section>
+<section id="tuval" aria-labelledby="tuval-h">
+  <h2 id="tuval-h">Ürün tuvali: <em>eğitimin ana aracı</em></h2>
+  <p class="sub">Tuval, bir fikri ürüne çevirmeden önce cevaplaman gereken soruların tek sayfalık listesi. Eğitimde 15 dakikada kendi projen için dolduracaksın.</p>
+  <div class="grid">
+    <div class="card hl"><span class="k c-lime">Ne işe yarar?</span><h3>Düşünmeyi zorlar</h3><p>"Herkes için uygulama" gibi belirsiz fikirleri; kim, hangi dert, ilk sürümde ne var sorularıyla netleştirir.</p></div>
+    <div class="card"><span class="k c-cyan">Ne üretir?</span><h3>AI brief'i ve README</h3><p>Doldurduktan sonra tek tıkla AI ajanına verilecek brief'i kopyalar, projenin README.md dosyasının ilk halini indirir.</p></div>
+    <div class="card"><span class="k c-vio">Gizlilik</span><h3>Verilerin sende kalır</h3><p>Yazdıkların yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez.</p></div>
+  </div>
+  <div class="cta"><a class="btn" href="urun-tuvali.html">Ürün tuvalini aç →</a><a class="btn alt" href="gorev-kartlari.html">Görev kartları (yazdırılabilir)</a></div>
+  <p class="sub" style="margin-top:12px">Şimdi doldurmana gerek yok. Eğitimde ikili çalışarak yapacağız. İstersen önceden bakıp "Örnek doldur" düğmesiyle nasıl göründüğünü görebilirsin.</p>
+</section>
 
-  <section class="card">
-    <h2 style="margin-bottom:8px">Bilmen gerekenler</h2>
-    <ul>
-      <li><b>AI aracını kurmana gerek yok.</b> Eğitmen gösterecek.</li>
-      <li><b>Node.js ve Git şart değil.</b> VS Code da şart değil, elindeki herhangi bir editör olur.</li>
-      <li>Bilgisayarını şarj edip getir.</li>
-      <li>2 dakikadan fazla takılma, yanındakiyle eşleş.</li>
-    </ul>
-    <p style="margin:14px 0 0"><a href="gorev-kartlari.html">Görev kartları (yazdırılabilir)</a></p>
-  </section>
+<section id="sss" aria-labelledby="sss-h">
+  <h2 id="sss-h">Takıldın mı? <em>Sorun giderme</em></h2>
+  <p class="sub">Önce buraya bak. Hâlâ olmuyorsa 2 dakikadan fazla uğraşma, eğitimde yanındakiyle eşleşirsin.</p>
+  <details><summary>"python tanınmıyor" ya da "command not found" yazıyor</summary><div>
+    <p><b>Windows:</b> <code>py --version</code> dene. Çalışıyorsa bundan sonra <code>python</code> yerine <code>py</code> yaz. Çalışmıyorsa Python'u kur ve kurulumda "Add python.exe to PATH" kutusunu işaretle.</p>
+    <p><b>macOS / Linux:</b> <code>python3 --version</code> yaz. <code>python</code> yazarsan bulamayabilir.</p>
+    <p>Kurulumdan sonra terminali kapatıp yeniden aç.</p></div></details>
+  <details><summary>Windows'ta Microsoft Store açıldı</summary><div>
+    <p>Python kurulu değil demektir. Store yerine <a href="https://www.python.org/downloads/">python.org/downloads</a> adresinden indir.</p></div></details>
+  <details><summary>"No such file or directory" / "Sistem belirtilen yolu bulamıyor"</summary><div>
+    <p>Yanlış klasördesin. <code>cd</code> ile zip'i çıkardığın klasöre git. Klasörün içinde <code>analiz.py</code> ve <code>veri</code> görünmeli. Windows'ta <code>dir</code>, macOS ve Linux'ta <code>ls</code> yazarak içeriği listeleyebilirsin.</p></div></details>
+  <details><summary>Zip'i çıkardım ama klasör içinde bir klasör daha var</summary><div>
+    <p>Normal. <code>cd ogrenci_paketi/ogrenci_paketi</code> gibi bir kez daha gir ve <code>analiz.py</code>'yi gördüğün klasörde çalıştır.</p></div></details>
+  <details><summary>Türkçe karakterler bozuk görünüyor (ý, Ä±)</summary><div>
+    <p>Windows terminalinde şunu çalıştırıp tekrar dene: <code>python -X utf8 analiz.py veri/yorumlar.csv</code>. Eğitimde bozuk görünmesi sorun değil.</p></div></details>
+  <details><summary>Bilgisayarım kurumsal / kısıtlı, program kuramıyorum</summary><div>
+    <p>Sorun değil. Eğitimde yanındakiyle ikili çalışırsın. Ana işi (ürün tuvali ve kırma yarışı) tarayıcıyla ve kâğıtla da yapabilirsin.</p></div></details>
+</section>
+
+<section id="sozluk" aria-labelledby="soz-h">
+  <h2 id="soz-h">Eğitimde duyacağın <em>kelimeler</em></h2>
+  <p class="sub">Bilmediğin bir kelime olursa buraya dön.</p>
+  <dl>
+    <div><dt>Terminal</dt><dd>Bilgisayara yazıyla komut verdiğin siyah pencere. AI ajanları da burada çalışır.</dd></div>
+    <div><dt>AI ajanı (CLI)</dt><dd>Terminalde çalışan, senin klasöründeki dosyaları okuyup yazabilen yapay zeka aracı. Sohbet penceresinden farkı: gerçek dosyalarla çalışması.</dd></div>
+    <div><dt>Brief</dt><dd>AI'ya verdiğin iş tanımı: görev, girdi, çıktı, kısıt, ne zaman bitti sayılır. Ne kadar net, o kadar iyi sonuç.</dd></div>
+    <div><dt>MVP</dt><dd>En küçük çalışan ürün sürümü. Her şeyi yapmaz ama tek bir akışı baştan sona yapar ve gerçek biri kullanabilir.</dd></div>
+    <div><dt>Kapsam</dt><dd>Ürünün neleri yapacağının sınırı. "Bunu ilk sürümde yapmıyoruz" demek, kapsamı korumaktır.</dd></div>
+    <div><dt>Kabul ölçütü</dt><dd>"Bu iş bitti" demek için sağlanması gereken ölçülebilir koşul. Örnek: "100 yorumu 5 saniyeden kısa sürede işler".</dd></div>
+    <div><dt>Backlog</dt><dd>Yapılacak küçük görevlerin sıralı listesi. İyi görev: tek cümle, tek çıktı, test edilebilir.</dd></div>
+    <div><dt>Commit</dt><dd>Git'te projenin o anki halini kaydetmek. Oyundaki kayıt noktası gibi: bozulursa geri dönersin. Kural: 1 görev, 1 commit.</dd></div>
+    <div><dt>README</dt><dd>Projenin vitrin sayfası: ne işe yarar, nasıl çalıştırılır, bilinen sınırlar nedir.</dd></div>
+    <div><dt>CSV</dt><dd>Virgülle ayrılmış tablo dosyası. Excel'de açılabilir, programlar kolayca okur. Test verilerimiz bu biçimde.</dd></div>
+  </dl>
+</section>
 
 </div></main>
-<footer>AYZEK · Algoritma ve Yapay Zeka Topluluğu · 2026–2027</footer>
+<footer>AYZEK · Algoritma ve Yapay Zeka Topluluğu · 2026–2027<br>Bu sayfa verilerini hiçbir yere göndermez.</footer>
 
 <script>
 (function () {
@@ -127,11 +272,23 @@ Nötr    : 10 (%10)</code></pre>
   show(ua.indexOf('mac') > -1 && ua.indexOf('mobile') < 0 ? 't-mac' : ua.indexOf('linux') > -1 && ua.indexOf('android') < 0 ? 't-lin' : 't-win');
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
-      var done = function (ok) { var o = b.textContent; b.textContent = ok ? 'Kopyalandı' : 'Seç ve kopyala'; setTimeout(function () { b.textContent = o; }, 1500); };
+      var done = function (ok) { var o = b.textContent; b.textContent = ok ? 'Kopyalandı' : 'Elle kopyala'; setTimeout(function () { b.textContent = o; }, 1500); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { done(true); }, function () { done(false); });
       else done(false);
     });
   });
+  var KEY = 'ayzek-hazirlik-v1', st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var cs = document.querySelectorAll('[data-c]');
+  function upd() {
+    var n = 0; cs.forEach(function (c) { if (c.checked) n++; });
+    document.getElementById('hp').textContent = n + ' / ' + cs.length + (n === cs.length ? ' hazır. Eğitimde görüşürüz!' : ' hazır');
+  }
+  cs.forEach(function (c) {
+    c.checked = !!st[c.id];
+    c.addEventListener('change', function () { st[c.id] = c.checked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} upd(); });
+  });
+  upd();
 })();
 </script>
 </body>

@@ -49,6 +49,22 @@
   pre { background:#0a0f26; border:1px solid var(--ln); border-radius:12px; padding:14px; overflow:auto; font-size:13.5px; white-space:pre-wrap; word-break:break-word; color:var(--soft); margin:14px 0 0; }
   .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(30px); background:var(--lime); color:#070a1a; font-weight:800; padding:11px 18px; border-radius:99px; opacity:0; transition:.25s; pointer-events:none; z-index:10; }
   .toast.on { opacity:1; transform:translateX(-50%) translateY(0); }
+  .how { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin:22px 0 6px; }
+  .how div { background:var(--s1); border:1px solid var(--ln); border-radius:14px; padding:14px 16px; font-size:15px; color:var(--soft); }
+  .how b { display:block; color:var(--lime); font-family:ui-monospace,Consolas,monospace; font-size:12px; letter-spacing:.12em; margin-bottom:4px; }
+  .why { color:var(--soft); font-size:15.5px; margin:0 0 12px; }
+  .ex { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 14px; }
+  @media (max-width:640px){ .ex { grid-template-columns:1fr; } }
+  .ex div { border-radius:12px; padding:11px 13px; font-size:14.5px; border:1px solid; }
+  .ex .bad { border-color:rgba(255,122,79,.45); background:rgba(255,122,79,.07); }
+  .ex .good { border-color:rgba(198,240,104,.45); background:rgba(198,240,104,.07); }
+  .ex b { display:block; font-family:ui-monospace,Consolas,monospace; font-size:11.5px; letter-spacing:.12em; margin-bottom:3px; }
+  .ex .bad b { color:var(--ora); } .ex .good b { color:var(--lime); }
+  .fh { color:var(--mu); font-size:13.5px; margin:3px 0 0; }
+  .chk2 { margin-top:10px; display:grid; gap:6px; font-size:14.5px; }
+  .chk2 div { padding:8px 12px; border-radius:10px; border:1px solid var(--ln); color:var(--mu); }
+  .chk2 div.ok { border-color:rgba(198,240,104,.5); color:var(--lime); background:rgba(198,240,104,.07); }
+  .chk2 div.no { border-color:rgba(255,122,79,.5); color:var(--ora); background:rgba(255,122,79,.07); }
   footer { text-align:center; color:var(--mu); font-size:13px; padding:10px 18px 40px; }
   a { color:var(--cyan); }
   @media print {
@@ -62,7 +78,13 @@
 <header><div class="wrap">
   <div class="eyebrow">AYZEK · Fikirden Ürüne</div>
   <h1>Ürün <em>tuvali</em></h1>
-  <p>Kendi projen için. Yazdıkların bu tarayıcıda otomatik kaydedilir. Bitirince AI ajanına verilecek brief'i kopyala ya da README.md olarak indir.</p>
+  <p>Bir fikri ürüne çevirmeden önce cevaplaman gereken soruların listesi. Kendi projen için doldur. Yazdıkların bu tarayıcıda otomatik kaydedilir, hiçbir yere gönderilmez.</p>
+  <div class="how">
+    <div><b>1 · DOLDUR</b>Yukarıdan aşağı 5 bölümü sırayla yaz. Her bölümde ne yazacağını ve iyi / kötü örnekleri göreceksin.</div>
+    <div><b>2 · KONTROL ET</b>Sayfa yazdıklarına anında bakar: ölçülebilir mi, tek iş mi? Kırmızıyı yeşile çevir.</div>
+    <div><b>3 · KULLAN</b>6. bölümde AI ajanına verilecek brief'i kopyala ya da README.md indir.</div>
+  </div>
+  <p class="fh">Fikrin yoksa sağ üstteki <b>Örnek doldur</b> düğmesiyle örnek bir proje gör, sonra kendi projenle değiştir.</p>
 </div></header>
 
 <div class="bar"><div class="wrap">
@@ -75,42 +97,57 @@
 
 <section aria-labelledby="h1x">
   <div class="sh"><div class="n b-ora">1</div><h2 id="h1x">Proje ve problem</h2></div>
-  <p class="hint">Kimin hangi derdi var? Ölçülebilir bir şey ekle: sayı, süre, sıklık.</p>
+  <p class="hint">Ürün, bir problemin çözümüdür. Önce problemi tek cümleyle yaz.</p>
+  <p class="why"><b>Neden?</b> "Herkes için süper uygulama" kimsenin derdini çözmez. Adını söyleyebileceğin bir kişi, belirli bir durum ve ölçülebilir bir sonuç olunca ne yapacağın da netleşir.</p>
+  <div class="ex"><div class="bad"><b>KÖTÜ</b>"Öğrenciler için bir uygulama yapacağım."</div><div class="good"><b>İYİ</b>"Yemekhaneye giden öğrenci, öğle arasında kuyruğun 25 dk sürdüğünü önceden bilemiyor. Derse geç kalıyor."</div></div>
   <label class="c-lime" for="ad">Proje adı</label>
-  <input type="text" id="ad" data-k="ad" placeholder="örn. Yorum Analizcisi">
+  <input type="text" id="ad" data-k="ad" placeholder="örn. Yorum Analizcisi"><p class="fh">Kısa ve ne yaptığını anlatan bir isim. Sonradan değişebilir.</p>
   <div class="grid2">
-    <div><label class="c-cyan" for="kim">Kim</label><input type="text" id="kim" data-k="kim" placeholder="Yemekhaneye giden öğrenci"></div>
-    <div><label class="c-vio" for="durum">Durum</label><input type="text" id="durum" data-k="durum" placeholder="öğle arasında"></div>
-    <div><label class="c-ora" for="problem">Problem</label><input type="text" id="problem" data-k="problem" placeholder="kuyruğun 25 dk sürdüğünü önceden bilemiyor"></div>
-    <div><label class="c-lime" for="sonuc">Sonuç</label><input type="text" id="sonuc" data-k="sonuc" placeholder="derse geç kalıyor ya da aç kalıyor"></div>
+    <div><label class="c-cyan" for="kim">Kim</label><input type="text" id="kim" data-k="kim" placeholder="Yemekhaneye giden öğrenci"><p class="fh">Adını söyleyebileceğin bir kişi türü. "Herkes" yazma.</p></div>
+    <div><label class="c-vio" for="durum">Durum</label><input type="text" id="durum" data-k="durum" placeholder="öğle arasında"><p class="fh">Dert hangi anda ortaya çıkıyor?</p></div>
+    <div><label class="c-ora" for="problem">Problem</label><input type="text" id="problem" data-k="problem" placeholder="kuyruğun 25 dk sürdüğünü önceden bilemiyor"><p class="fh">Ne yapamıyor ya da neye katlanıyor? Sayı ekle: dakika, kez, kişi.</p></div>
+    <div><label class="c-lime" for="sonuc">Sonuç</label><input type="text" id="sonuc" data-k="sonuc" placeholder="derse geç kalıyor ya da aç kalıyor"><p class="fh">Bu yüzden ne kaybediyor?</p></div>
   </div>
   <div class="preview" id="cumle" aria-live="polite"></div>
+  <div class="chk2" id="k1" aria-live="polite"></div>
 </section>
 
 <section aria-labelledby="h2x">
   <div class="sh"><div class="n b-cyan">2</div><h2 id="h2x">MVP: ilk sürüm</h2></div>
-  <p class="hint">Tek kullanıcı, tek akış, gerçekten çalışan. Neyi bilerek sonraya bıraktığını da yaz.</p>
+  <p class="hint">MVP: gerçek birinin kullanabileceği en küçük sürüm. Her şeyi değil, tek bir akışı baştan sona yapar.</p>
+  <p class="why"><b>Neden?</b> Her özelliği aynı anda yapmaya çalışan proje yarıda kalır. İlk sürümde ne olduğuna kadar önemli olan, neyi <i>bilerek</i> sonraya bıraktığındır.</p>
+  <div class="ex"><div class="bad"><b>KÖTÜ</b>"Web arayüzü, giriş, grafikler, mobil uygulama ve bildirimler olacak."</div><div class="good"><b>İYİ</b>"CSV'deki yorumları okur, olumlu / olumsuz / nötr sayısını ekrana yazar."</div></div>
   <label class="c-cyan" for="mvp">İlk sürüm tek cümleyle ne yapacak?</label>
   <textarea id="mvp" data-k="mvp" placeholder="örn. CSV'deki yorumları okuyup olumlu / olumsuz / nötr sayısını ekrana yazar."></textarea>
   <label class="c-ora">Bilerek dışarıda bıraktığım 3 şey</label>
+  <p class="fh">İlk sürümde yapmayacağın, ama aklında olan özellikler. Yazmak onları unutmanı değil, şimdi uğraşmamanı sağlar.</p>
   <div class="row"><input type="text" data-k="dis1" aria-label="Dışarıda 1" placeholder="Web arayüzü"></div>
   <div class="row"><input type="text" data-k="dis2" aria-label="Dışarıda 2" placeholder="Kullanıcı girişi"></div>
   <div class="row"><input type="text" data-k="dis3" aria-label="Dışarıda 3" placeholder="Grafikler"></div>
   <label class="c-lime">Kabul ölçütleri (bitti = hepsi ✔)</label>
+  <p class="fh">"Bitti" demek için sağlanması gereken ölçülebilir koşullar. "Düzgün çalışsın" ölçülebilir değil. "100 yorumu 5 saniyede işler" ölçülebilir.</p>
   <div class="row"><input type="text" data-k="kab1" aria-label="Kabul ölçütü 1" placeholder="100 yorumu 5 saniyeden kısa sürede işler"></div>
   <div class="row"><input type="text" data-k="kab2" aria-label="Kabul ölçütü 2" placeholder="Boş dosyada çökmez, anlamlı mesaj verir"></div>
   <div class="row"><input type="text" data-k="kab3" aria-label="Kabul ölçütü 3" placeholder="Sonuç tek ekranda okunur"></div>
+  <div class="chk2" id="k2" aria-live="polite"></div>
 </section>
 
 <section aria-labelledby="h3x">
   <div class="sh"><div class="n b-vio">3</div><h2 id="h3x">Backlog: 5 görev</h2></div>
-  <p class="hint">Her görev: tek cümle, tek çıktı, test edilebilir. Yapılanları işaretle. 1 görev = 1 commit.</p>
+  <p class="hint">Backlog: yapılacak küçük görevlerin sıralı listesi.</p>
+  <p class="why"><b>Neden?</b> AI'ya "uygulamayı yap" dersen ne yaptığını anlamazsın. Küçük görev verirsen her adımı kontrol edebilirsin. İyi görev: tek cümle, tek çıktı, test edilebilir. Her görev bitince bir commit at.</p>
+  <div class="ex"><div class="bad"><b>KÖTÜ</b>"Analiz kısmını hallet."</div><div class="good"><b>İYİ</b>"Yorumu olumlu / olumsuz / nötr etiketle."</div></div>
+  <p class="fh">Sıralama önemli: önce en basit çalışan adım, sonra ekleme. Yapılan görevi sağdaki kutuyla işaretle.</p>
   <div id="bl"></div>
+  <div class="chk2" id="k3" aria-live="polite"></div>
 </section>
 
 <section aria-labelledby="h4x">
   <div class="sh"><div class="n b-ora">4</div><h2 id="h4x">Kırıcı girdiler</h2></div>
-  <p class="hint">Programını bozabilecek 3 durum. Boş, bozuk, büyük, tuhaf düşün.</p>
+  <p class="hint">Kullanıcı senin düşündüğün gibi davranmayacak. Programı bozabilecek durumları önceden bul.</p>
+  <p class="why"><b>Neden?</b> AI'nın yazdığı kod çalışıyor gibi görünür ama doğru olmayabilir. Çöken program dürüsttür, yanlış söyleyen program tehlikelidir. Bunları sen önceden düşünmezsen kimse düşünmez.</p>
+  <div class="ex"><div class="bad"><b>KÖTÜ</b>"Hata olursa bakarız."</div><div class="good"><b>İYİ</b>"Boş dosya, Türkçe karakterli satır, 1 milyon satır."</div></div>
+  <p class="fh">Şu 4 soruyu sor: Girdi boş olursa? Bozuk olursa? Çok büyük olursa? Tuhaf karakter olursa?</p>
   <div class="row"><span class="num">!</span><input type="text" data-k="kir1" aria-label="Kırıcı girdi 1" placeholder="Boş dosya"></div>
   <div class="row"><span class="num">!</span><input type="text" data-k="kir2" aria-label="Kırıcı girdi 2" placeholder="Türkçe karakterli, tırnaklı satır"></div>
   <div class="row"><span class="num">!</span><input type="text" data-k="kir3" aria-label="Kırıcı girdi 3" placeholder="1 milyon satır"></div>
@@ -118,7 +155,8 @@
 
 <section aria-labelledby="h5x">
   <div class="sh"><div class="n b-lime">5</div><h2 id="h5x">30 günlük yol haritası</h2></div>
-  <p class="hint">Her hafta sonu: 1 commit, 1 ekran görüntüsü.</p>
+  <p class="hint">Eğitim bitince proje de biter mi? Bitmemesi için her haftaya küçük bir hedef koy.</p>
+  <p class="why"><b>Neden?</b> Kendini kimse yönlendirmeyecek. Haftada tek bir hedef, projeyi hayatta tutar. Her hafta sonu şunu kontrol et: 1 commit ve 1 ekran görüntüsü var mı?</p>
   <div class="grid2">
     <div><label class="c-lime" for="h1">Hafta 1</label><input type="text" id="h1" data-k="h1" placeholder="Problem + tuval + repo"></div>
     <div><label class="c-cyan" for="h2">Hafta 2</label><input type="text" id="h2" data-k="h2" placeholder="MVP: ilk çalışan sürüm"></div>
@@ -129,7 +167,8 @@
 
 <section aria-labelledby="h6x">
   <div class="sh"><div class="n b-lime">6</div><h2 id="h6x">Çıktılar</h2></div>
-  <p class="hint">Tuvalini AI ajanına brief olarak ver, ya da projenin README.md'sinin ilk halini indir.</p>
+  <p class="hint">Tuvalini kullanıma çevir.</p>
+  <p class="why"><b>AI brief'i:</b> terminaldeki AI ajanına yapıştıracağın iş tanımı. Kısıtlar içerir: bir seferde tek görev, önce plan, kapsam dışına çıkma.<br><b>README.md:</b> projenin vitrin sayfası. Klasörüne koy, ilk commit'te kullan.<br>Brief'i yapıştırdıktan sonra ajan önce plan yazmalı. Planı oku, mantıklıysa onayla.</p>
   <div class="actions">
     <button type="button" id="bBrief">AI brief'ini kopyala</button>
     <button type="button" class="alt" id="bReadme">README.md indir</button>
@@ -186,7 +225,29 @@
     document.getElementById('pbar').style.width = Math.round(filled / total * 100) + '%';
     document.getElementById('ptxt').textContent = filled + ' / ' + total + ' alan';
   }
-  function update() { save(); render(); }
+  function setChk(id, items) {
+    var el = document.getElementById(id); if (!el) return;
+    el.innerHTML = items.map(function (it) { return '<div class="' + (it[0] === null ? '' : it[0] ? 'ok' : 'no') + '">' + (it[0] === null ? '○ ' : it[0] ? '✔ ' : '✖ ') + it[1] + '</div>'; }).join('');
+  }
+  function checks() {
+    var pr = v('problem'), mv = v('mvp'), has = function (x) { return x.length > 0; };
+    setChk('k1', [
+      [has(pr) ? /\d/.test(pr) : null, 'Problem ölçülebilir mi? (sayı, süre ya da sıklık içermeli)'],
+      [has(v('kim')) ? !/herkes|insanlar|kullanıcılar$/i.test(v('kim')) : null, '"Kim" belirli mi? ("herkes" olmamalı)']
+    ]);
+    setChk('k2', [
+      [has(mv) ? mv.length <= 140 : null, 'MVP tek cümle mi? (en fazla ~140 karakter)'],
+      [has(mv) ? !/( ve |,|;)/.test(mv) || mv.split(/ ve |,|;/).length <= 2 : null, 'MVP tek iş mi yapıyor? (çok fazla "ve" / virgül varsa böl)'],
+      [list('dis', 3).length ? list('dis', 3).length === 3 : null, 'Dışarıda bırakılan 3 şey yazıldı mı?'],
+      [list('kab', 3).length ? list('kab', 3).some(function (k) { return /\d/.test(k); }) : null, 'En az bir kabul ölçütü sayı içeriyor mu?']
+    ]);
+    var g = list('bl', 5), long_ = g.filter(function (x) { return x.length > 70; }).length;
+    setChk('k3', [
+      [g.length ? g.length === 5 : null, '5 görev yazıldı mı? (' + g.length + ' / 5)'],
+      [g.length ? long_ === 0 : null, 'Görevler kısa mı? (70 karakteri aşan görev böl)']
+    ]);
+  }
+  function update() { save(); render(); checks(); }
   fields.forEach(function (f) { f.addEventListener('input', update); f.addEventListener('change', update); });
 
   function brief() {
@@ -246,19 +307,19 @@
   document.getElementById('bPrint').addEventListener('click', function () { window.print(); });
   document.getElementById('bClear').addEventListener('click', function () {
     if (!confirm('Tüm alanlar silinsin mi?')) return;
-    data = {}; try { localStorage.removeItem(KEY); } catch (e) {} load(); render(); out.textContent = 'Brief burada görünecek.'; toast('Temizlendi');
+    data = {}; try { localStorage.removeItem(KEY); } catch (e) {} load(); render(); checks(); out.textContent = 'Brief burada görünecek.'; toast('Temizlendi');
   });
   document.getElementById('ex').addEventListener('click', function () {
     if (textKeys.some(function (f) { return f.value.trim(); }) && !confirm('Mevcut yazdıkların örnekle değişsin mi?')) return;
-    var ex = { ad: 'Yorum Analizcisi', kim: 'Kafe sahibi', durum: 'her hafta yüzlerce yorum gelirken', problem: 'hepsini okumaya vakti yok', sonuc: 'neyi düzelteceğine karar veremiyor',
+    var ex = { ad: 'Yorum Analizcisi', kim: 'Kafe sahibi', durum: 'haftada 300 yorum gelirken', problem: 'hepsini okumaya vakti yok', sonuc: 'neyi düzelteceğine karar veremiyor',
       mvp: 'CSV dosyasındaki yorumları okur, olumlu / olumsuz / nötr sayısını ekrana yazar.', dis1: 'Web arayüzü', dis2: 'Kullanıcı girişi', dis3: 'Grafikler',
       kab1: '100 yorumu 5 saniyeden kısa sürede işler', kab2: 'Boş dosyada çökmez, anlamlı mesaj verir', kab3: 'Sonuç tek ekranda okunur',
       bl1: 'CSV dosyasını oku, satır sayısını yazdır', bl2: 'Yorumu olumlu / olumsuz / nötr etiketle', bl3: 'Etiketleri say, özeti yazdır', bl4: 'Boş dosyada mesaj ver, çökme', bl5: 'Sonucu rapor.txt dosyasına yaz',
       kir1: 'Boş dosya', kir2: 'Türkçe karakterli, tırnaklı satır', kir3: '1 milyon satır', h1: 'Problem + tuval + repo', h2: 'MVP: ilk çalışan sürüm', h3: 'Kır, test et, README yaz', h4: 'Yayınla, birine göster' };
-    data = ex; load(); save(); render(); toast('Örnek dolduruldu');
+    data = ex; load(); save(); render(); checks(); toast('Örnek dolduruldu');
   });
 
-  load(); render();
+  load(); render(); checks();
 })();
 </script>
 </body>
