@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kırma Yarışı · Görev Kartları</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:800px;margin:0 auto;padding:24px 20px 60px;color:#0e1330;line-height:1.5}
+h1{font-size:28px} h2{margin-top:28px;border-bottom:2px solid #c9cee6;padding-bottom:4px} h3{margin-top:20px;color:#6556e8}
+table{border-collapse:collapse;width:100%;margin:10px 0} th,td{border:1px solid #c9cee6;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#e9e6ff} td{height:34px}
+pre{background:#171f42;color:#fff;padding:12px 14px;border-radius:10px;overflow-x:auto} code{font-family:ui-monospace,Consolas,Menlo,monospace}
+a.back{display:inline-block;margin-bottom:12px;color:#6556e8;font-weight:600}
+@media print{a.back{display:none} body{font-size:12px;padding:0} h2{break-after:avoid} table{break-inside:avoid}}
+</style></head><body>
+<a class="back" href="./">← Başlangıç paketi</a>
+<h1>Kırma Yarışı: Görev Kartları</h1>
+<p><strong>Takım:</strong> ______________________  <strong>Sürücü:</strong> ______________  <strong>Test eden:</strong> ______________</p>
+<h2>Hazırlık (AI'sız, 5 dk)</h2>
+<p>Komut yazmadan önce kâğıda yaz:</p>
+<ol>
+<li><strong>Girdi ne?</strong> ____________________________</li>
+<li><strong>Çıktı ne?</strong> ____________________________</li>
+<li><strong>3 sınır durumu</strong> (hangi girdi programı bozabilir?):</li>
+<li>
+<hr />
+</li>
+<li>
+<hr />
+</li>
+<li>
+<hr />
+</li>
+</ol>
+<p>Hocana göster, sonra devam et.</p>
+<h2>Çalıştırma</h2>
+<p><code>analiz.py</code> ve <code>veri</code> klasörü aynı yerde olsun. Terminalde:</p>
+<pre><code>python analiz.py veri/yorumlar.csv
+</code></pre>
+<p>(macOS / Linux'ta <code>python3</code> yaz.)</p>
+<p>Önce <code>yorumlar.csv</code> ile çalıştığını gör. Sonra aşağıdaki dosyaları sırayla dene.</p>
+<h2>Skor tablosu</h2>
+<p>Her dosyada şunu yaz: <strong>Çöktü mü? Yanlış mı? Doğru mu?</strong></p>
+<p>Puan: programı çökerten <strong>veya yanlış sonuç verdiren</strong> her dosya = <strong>1 puan</strong>.
+Kural: Hatayı yapay zekaya vermeden önce <strong>nedenini tahmin et</strong> ve kâğıda yaz.</p>
+<h3>Seviye 1: Kolay</h3>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Ne bekliyordun?</th>
+<th>Ne oldu?</th>
+<th>Neden?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bos.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sadece_baslik.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tek.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tekrar.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Seviye 2: Orta</h3>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Ne bekliyordun?</th>
+<th>Ne oldu?</th>
+<th>Neden?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>virgul.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>eksik.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>turkce.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bos_yorum.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Seviye 3: Zor</h3>
+<table>
+<thead>
+<tr>
+<th>Dosya</th>
+<th>Ne bekliyordun?</th>
+<th>Ne oldu?</th>
+<th>Neden?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>buyuk.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>anlam.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>uzun.csv</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>İpucu (<code>buyuk.csv</code>): Çalışırken süreyi say. Veri 10 kat büyürse süre kaç kat artar?</p>
+<h2>Bulduğun hatayı onar</h2>
+<p>Elindeki bir kırıcı girdi için (yapay zeka ajanı varsa onunla, yoksa elle):</p>
+<ol>
+<li>Hatanın nedenini <strong>bir cümleyle</strong> yaz: ____________________________</li>
+<li>Düzeltme fikrini yaz: ____________________________</li>
+<li>Düzeltince <strong>aynı dosyayı tekrar çalıştır</strong>. Doğru çıktı verdi mi?</li>
+<li>Düzeltme <strong>diğer dosyaları</strong> bozdu mu? Hepsini tekrar dene.</li>
+</ol>
+<h2>Erken bitirenler</h2>
+<p>Kendi projeni seç: <code>veri/notlar.csv</code>, <code>veri/harcama.csv</code> veya <code>veri/etkinlik.csv</code>.</p>
+<ol>
+<li>Önce kâğıda: girdi, çıktı, 3 sınır durumu.</li>
+<li>Sonra ajana (veya elle) yazdır.</li>
+<li>Sonra kır: boş dosya, bozuk satır, çok büyük veri.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Proje</th>
+<th>Görev</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notlar.csv</code></td>
+<td>Notu 50'nin altında olan veya devamsızlığı 5'i geçen dersleri listele</td>
+</tr>
+<tr>
+<td><code>harcama.csv</code></td>
+<td>Yere göre toplam harcamayı bul, en çok harcanan yeri yazdır</td>
+</tr>
+<tr>
+<td><code>etkinlik.csv</code></td>
+<td>Kategoriye göre etkinlikleri süz, tarihe göre sırala</td>
+</tr>
+</tbody>
+</table>
+<h2>Çıkış bileti</h2>
+<p>Yanındaki kişiye anlat:</p>
+<ol>
+<li>Ajan kodu yazdı ve çalıştı. Neden yine de güvenme?</li>
+<li>Hangi girdiyle kırdın? Neden kırıldı?</li>
+<li>Veri 1000 kat büyürse ilk nerede yavaşlar?</li>
+</ol>
+</body></html>

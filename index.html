@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritma ve Programlama · Başlangıç Paketi</title>
+<meta name="description" content="Algoritma ve Programlama eğitimi için kurulum kontrolü, örnek dosyalar ve görev kartları.">
+<style>
+  :root { --ink:#0e1330; --panel:#171f42; --bg:#f3f5fb; --violet:#6556e8; --lime:#c6f068; --orange:#ff7a4f; --gray:#5b6482; --soft:#c9cee6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { background:var(--ink); color:#fff; padding:36px 20px 40px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .eyebrow { color:var(--lime); font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; }
+  h1 { font-size:clamp(26px,5vw,38px); line-height:1.15; margin:10px 0 8px; }
+  header p { color:var(--soft); margin:0; font-size:17px; }
+  main { padding:24px 20px 60px; }
+  .card { background:#fff; border-radius:16px; padding:22px; margin:0 0 18px; box-shadow:0 2px 10px rgba(27,34,80,.10); }
+  .step { display:flex; gap:14px; align-items:center; margin:0 0 12px; }
+  .num { flex:none; width:38px; height:38px; border-radius:50%; background:var(--violet); color:#fff; font-weight:800; display:grid; place-items:center; }
+  h2 { font-size:21px; margin:0; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px; }
+  .tab { border:2px solid var(--soft); background:#fff; border-radius:999px; padding:8px 16px; font:inherit; font-weight:700; cursor:pointer; color:var(--ink); }
+  .tab[aria-selected="true"] { background:var(--violet); border-color:var(--violet); color:#fff; }
+  .pane[hidden] { display:none; }
+  pre { background:var(--panel); color:#fff; border-radius:12px; padding:14px 16px; overflow-x:auto; margin:10px 0; font-size:15px; position:relative; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; }
+  .g { color:var(--lime); } .m { color:#9aa3c0; }
+  .btn { display:inline-block; background:var(--lime); color:var(--ink); font-weight:800; text-decoration:none; padding:14px 22px; border-radius:12px; font-size:17px; }
+  .btn:focus-visible, .tab:focus-visible, .copy:focus-visible { outline:3px solid var(--violet); outline-offset:2px; }
+  .copy { position:absolute; top:8px; right:8px; border:0; border-radius:8px; padding:5px 10px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; background:var(--soft); color:var(--ink); }
+  .note { background:#e9e6ff; border-radius:12px; padding:12px 14px; margin:12px 0 0; font-size:15px; }
+  .ok { background:#eef9cf; }
+  .warn { background:#ffe6dc; }
+  ul { margin:8px 0 0; padding-left:20px; }
+  a { color:var(--violet); font-weight:600; }
+  footer { text-align:center; color:var(--gray); font-size:13px; padding:0 20px 36px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">AYZEK · Algoritma ve Programlama</div>
+  <h1>Başlangıç paketi</h1>
+  <p>Eğitimde kendi bilgisayarında çalışacaksın. Aşağıdaki 3 adım yaklaşık 5 dakika sürer.</p>
+</div></header>
+
+<main><div class="wrap">
+
+  <section class="card" aria-labelledby="s1">
+    <div class="step"><div class="num">1</div><h2 id="s1">Terminali aç ve Python'u kontrol et</h2></div>
+    <div class="tabs" role="tablist" aria-label="İşletim sistemi">
+      <button class="tab" role="tab" id="t-win" aria-controls="p-win" aria-selected="false">Windows</button>
+      <button class="tab" role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false">macOS</button>
+      <button class="tab" role="tab" id="t-lin" aria-controls="p-lin" aria-selected="false">Linux</button>
+    </div>
+    <div class="pane" id="p-win" role="tabpanel" aria-labelledby="t-win" hidden>
+      <p>Başlat menüsünde <b>Terminal</b> veya <b>PowerShell</b> yaz ve aç. Sonra:</p>
+      <pre><code><span class="g">python</span> --version</code><button class="copy" data-copy="python --version">Kopyala</button></pre>
+      <p class="m" style="margin:0">Çalışmazsa şunu dene: <code>py --version</code></p>
+    </div>
+    <div class="pane" id="p-mac" role="tabpanel" aria-labelledby="t-mac" hidden>
+      <p><b>Cmd + Boşluk</b> tuşlarına bas, <b>Terminal</b> yaz ve aç. Sonra:</p>
+      <pre><code><span class="g">python3</span> --version</code><button class="copy" data-copy="python3 --version">Kopyala</button></pre>
+    </div>
+    <div class="pane" id="p-lin" role="tabpanel" aria-labelledby="t-lin" hidden>
+      <p><b>Ctrl + Alt + T</b> ile terminali aç. Sonra:</p>
+      <pre><code><span class="g">python3</span> --version</code><button class="copy" data-copy="python3 --version">Kopyala</button></pre>
+    </div>
+    <div class="note ok">✔ <b>Python 3.x.x</b> gördüysen hazırsın.</div>
+    <div class="note warn">Görmediysen Python'u <a href="https://www.python.org/downloads/">python.org/downloads</a> adresinden kur. Windows'ta kurulumda <b>"Add python.exe to PATH"</b> kutusunu işaretle. Olmadı mı? Eğitimde yanındakiyle ikili çalışırsın, sorun değil.</div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <div class="step"><div class="num">2</div><h2 id="s2">Paketi indir</h2></div>
+    <p><a class="btn" href="ogrenci_paketi.zip" download>⬇ ogrenci_paketi.zip</a></p>
+    <p>Zip'i Masaüstü gibi bir yere <b>çıkar</b> (Windows: sağ tık → <i>Tümünü ayıkla</i>, macOS: çift tıkla).</p>
+    <p class="m" style="margin:0">İçinde: <code>analiz.py</code>, <code>veri/</code> klasörü, görev kartları.</p>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <div class="step"><div class="num">3</div><h2 id="s3">Çalıştır</h2></div>
+    <p>Terminalde çıkardığın klasöre git ve programı çalıştır:</p>
+    <pre id="cmd"><code><span class="g">cd</span> Masaüstü/ogrenci_paketi
+<span class="g">python</span> analiz.py veri/yorumlar.csv</code><button class="copy" data-copy="python analiz.py veri/yorumlar.csv">Kopyala</button></pre>
+    <p class="m" style="margin:0">macOS / Linux'ta <code>python3</code> yaz. Klasör adın farklıysa ona göre <code>cd</code> yap.</p>
+    <p>Şunu görmelisin:</p>
+    <pre><code>Toplam yorum: 100
+Olumlu  : 62 (%62)
+Olumsuz : 28 (%28)
+Nötr    : 10 (%10)</code></pre>
+    <div class="note ok">✔ Bunu gördüysen hazırsın. Eğitimde bu programı <b>kırmaya</b> çalışacağız.</div>
+  </section>
+
+  <section class="card" aria-labelledby="s4">
+    <div class="step"><div class="num">4</div><h2 id="s4">Ürün tuvalini aç</h2></div>
+    <p>Eğitimde <b>kendi projen</b> için bir ürün tuvali dolduracağız: problem, MVP, görev listesi. Sayfa yazdıklarını kaydeder ve AI ajanına verilecek brief'i senin için hazırlar.</p>
+    <p><a class="btn" href="urun-tuvali.html">Ürün tuvalini aç →</a></p>
+    <p class="m" style="margin:0">Şimdi doldurmana gerek yok. Eğitimde birlikte yapacağız.</p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-bottom:8px">Bilmen gerekenler</h2>
+    <ul>
+      <li><b>AI aracını kurmana gerek yok.</b> Eğitmen gösterecek.</li>
+      <li><b>Node.js ve Git şart değil.</b> VS Code da şart değil, elindeki herhangi bir editör olur.</li>
+      <li>Bilgisayarını şarj edip getir.</li>
+      <li>2 dakikadan fazla takılma, yanındakiyle eşleş.</li>
+    </ul>
+    <p style="margin:14px 0 0"><a href="gorev-kartlari.html">Görev kartları (yazdırılabilir)</a></p>
+  </section>
+
+</div></main>
+<footer>AYZEK · Algoritma ve Yapay Zeka Topluluğu · 2026–2027</footer>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.tab');
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.id === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.id); }); });
+  var ua = (navigator.userAgent || '').toLowerCase();
+  show(ua.indexOf('mac') > -1 && ua.indexOf('mobile') < 0 ? 't-mac' : ua.indexOf('linux') > -1 && ua.indexOf('android') < 0 ? 't-lin' : 't-win');
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var done = function (ok) { var o = b.textContent; b.textContent = ok ? 'Kopyalandı' : 'Seç ve kopyala'; setTimeout(function () { b.textContent = o; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+  });
+})();
+</script>
+</body>
+</html>
