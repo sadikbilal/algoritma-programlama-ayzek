@@ -1,4 +1,6 @@
-# Yarın 14:00: kısa rehber (1 sayfa)
+# Bugün 14:00: kısa rehber (1 sayfa)
+
+> Adım adım, "şu slayttan şuraya geç" anlatımı için: `SAHNE_AKISI.md`.
 
 ## Fikir
 Sunum sadece iskelet. İşin kendisi iki yerde yapılıyor: **ürün tuvali** (öğrenciler) ve **terminaldeki demo** (sen). Sunumu açıp tuvale geçiyorsun, sonra geri dönüyorsun.
