@@ -24,6 +24,9 @@
 3. `python hazirlik/analiz.py veri/yorumlar.csv` → 62 / 28 / 10.
 4. Sunumu aç, yansıt.
 
+## Herkes nerede çalışır
+`ogrenci_paketi` klasöründe (zip'i çıkardıkları yer). Örnek proje seçenin verisi `veri/` içinde hazır. Kendi fikri olan, tuvalde "ajan örnek veri üretsin" seçer. Brief bunu ajana söylüyor.
+
 ## Ters giderse
 | Durum | Çözüm |
 |---|---|

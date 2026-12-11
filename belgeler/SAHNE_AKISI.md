@@ -2,7 +2,7 @@
 
 Bu sürümde **öğrenciler kendi ürünlerini kendi AI ajanlarıyla yapıyor**. Sen bir kez gösteriyorsun, sonra onlar yapıyor.
 
-Sunum dosyası: `Fikirden_Ureune_Algoritma_ve_Programlama_v2.pptx` (27 slayt görünür, 20 gizli, silinmedi).
+Sunum dosyası: `sunum/Fikirden_Ureune.pptx` (27 slayt görünür, 20 gizli, silinmedi).
 Ekrandaki numara **1, 2, 3, 4, 7, 8, 9...** diye atlar, normal.
 
 ## 0. Hazırlık (13:15–13:50)
@@ -13,11 +13,11 @@ Ekrandaki numara **1, 2, 3, 4, 7, 8, 9...** diye atlar, normal.
 |---|---|---|
 | 1 | Sunum | Slayt 1'de. Slayt gösterisini yansıtmadan hemen önce F5 ile başlat. |
 | 2 | Tarayıcı | `sadikbilal.github.io/algoritma-programlama-ayzek/urun-tuvali.html`. Önce **Örnek doldur** de, çalıştığını gör, sonra **Hepsini temizle**. |
-| 3 | Terminal | `yorum-analizi` klasöründe, yazı tipi büyük (Ctrl + artı). |
+| 3 | Terminal | Öğrencilerle **aynı klasör**: `ogrenci_paketi.zip`'i Masaüstü'ne çıkar, terminalde `cd Masaüstü/ogrenci_paketi`. Yazı tipi büyük (Ctrl + artı). |
 
 **Dört kontrol:**
 1. Kendi ajanın açılıyor mu? (`agy` / `claude` / `codex`)
-2. `cd ..` ile proje köküne çık: `python hazirlik/analiz.py veri/yorumlar.csv` → **62 / 28 / 10**. Sonra tekrar `cd yorum-analizi`.
+2. Paket klasöründe: `python analiz.py veri/yorumlar.csv` → **62 / 28 / 10**.
 3. Yansıtma çalışıyor mu?
 4. Telefonla QR sayfasını aç, 2. adımda ajan seçeneklerini gör.
 
@@ -73,15 +73,24 @@ Ekrandaki numara **1, 2, 3, 4, 7, 8, 9...** diye atlar, normal.
 | **28** | İyi istek: Görev, Girdi, Çıktı, Kısıt, Bitti. Üç kural: tek görev, önce plan, kabul ölçütü. |
 | **32** | Demo. **Alt+Tab → tuval:** "AI brief'ini kopyala". **→ terminal:** ajanı aç, yapıştır, sona ekle "Önce plan yaz, ben onaylamadan kod yazma." Planı sesli oku, onayla, 1. görevi yazdır, çalıştır. |
 
-**Ajan açılmazsa:** `cd ..` → `python hazirlik/analiz.py veri/yorumlar.csv`, "ajan yazdı diyelim". Anlatım aynı.
+**Ajan açılmazsa:** `python analiz.py veri/yorumlar.csv` çalıştır, "ajan yazdı diyelim". Anlatım aynı.
 
 ## 7. ATÖLYE 2: kendi ürünün (14:50–15:12) **en önemli 22 dk**
 
-**Slayt 33** (22:00 sayacı). Öğrenci kendi bilgisayarında:
+**Slayt 33** (22:00 sayacı). **Herkes aynı yerde çalışır: `ogrenci_paketi` klasörü.**
+
+| Öğrencinin durumu | Ne yapar |
+|---|---|
+| **Örnek proje seçti** (yorum, harcama, not, etkinlik) | Veri dosyası `veri/` içinde hazır. Tuvalde o dosyayı seçer, ajan okur. |
+| **Kendi fikri var, veri gerekiyor** | Tuvalde "uygun dosya yok, ajan örnek veri üretsin" seçer. Ajan `örnek_veri.csv` üretir. |
+| **Kendi fikri, veri gerekmiyor** | "Veri dosyası gerekmiyor" seçer. |
+| **Hepsinde** | `analiz.py` ve `veri/` dosyalarına dokunulmaz, yeni dosyalar klasöre eklenir. |
+
+Öğrenci kendi bilgisayarında:
 
 | Dk | Öğrenci | Sen |
 |---|---|---|
-| 0–3 | Tuvalden **AI brief'ini kopyala**, ajanı **proje klasöründe** aç (`mkdir urunum`, `cd urunum`), yapıştır | Ajan açılmayanları ikili yap |
+| 0–3 | Tuvalde **"Programım hangi veriyi okuyacak?"** alanını seç, **AI brief'ini kopyala**, ajanı **`ogrenci_paketi` klasöründe** aç, yapıştır | Ajan açılmayanları ikili yap |
 | 3–6 | **Önce plan** yazdırsın, oku, onayla | Masaları gez: "Plan senin tuvaline uyuyor mu?" |
 | 6–14 | **Görev 1**: yazdır, çalıştır, çıktıyı oku | "Bir seferde tek görev" hatırlat |
 | 14–18 | Çalışıyorsa **commit**, sonra görev 2 | Git yoksa commit'i atla |

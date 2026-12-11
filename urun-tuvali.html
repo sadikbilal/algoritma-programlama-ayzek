@@ -65,7 +65,11 @@
   .chk2 div { padding:8px 12px; border-radius:10px; border:1px solid var(--ln); color:var(--mu); }
   .chk2 div.ok { border-color:rgba(198,240,104,.5); color:var(--lime); background:rgba(198,240,104,.07); }
   .chk2 div.no { border-color:rgba(255,122,79,.5); color:var(--ora); background:rgba(255,122,79,.07); }
+  select.wide { max-width:none; width:100%; font-size:16px; padding:11px 12px; }
   select { font:inherit; font-size:14px; background:var(--s2); color:var(--tx); border:1px solid var(--ln); border-radius:10px; padding:9px 10px; max-width:190px; }
+  .where { margin:14px 0 8px; padding:13px 16px; border-radius:14px; border:1px solid var(--vio); background:rgba(140,124,255,.10); color:var(--soft); font-size:15px; }
+  .where b { color:var(--lime); }
+  .where code { color:var(--lime); }
   footer { text-align:center; color:var(--mu); font-size:13px; padding:10px 18px 40px; }
   a { color:var(--cyan); }
   @media print {
@@ -85,6 +89,7 @@
     <div><b>2 · KONTROL ET</b>Sayfa yazdıklarına anında bakar: ölçülebilir mi, tek iş mi? Kırmızıyı yeşile çevir.</div>
     <div><b>3 · KULLAN</b>6. bölümde AI ajanına verilecek brief'i kopyala ya da README.md indir.</div>
   </div>
+  <div class="where"><b>Nerede çalışacağım?</b> Başlangıç paketini çıkardığın <code>ogrenci_paketi</code> klasöründe terminali ya da editörü aç. Ajanı orada başlat. Örnek proje seçtiysen veri dosyası <code>veri/</code> içinde hazır. Kendi fikrinse "ajan örnek veri üretsin" seç. İçindeki <code>analiz.py</code> ve <code>veri/</code> dosyalarını <b>değiştirme</b>, yeni dosyalarını klasöre ekle.</div>
   <p class="fh">Fikrin yoksa üstteki listeden 5 örnekten birini seçip <b>Örnek doldur</b>'a bas, nasıl yazıldığını gör, sonra kendi projenle değiştir.</p>
 </div></header>
 
@@ -121,6 +126,17 @@
   <div class="ex"><div class="bad"><b>KÖTÜ</b>"Web arayüzü, giriş, grafikler, mobil uygulama ve bildirimler olacak."</div><div class="good"><b>İYİ</b>"CSV'deki yorumları okur, olumlu / olumsuz / nötr sayısını ekrana yazar."</div></div>
   <label class="c-cyan" for="mvp">İlk sürüm tek cümleyle ne yapacak?</label>
   <textarea id="mvp" data-k="mvp" placeholder="örn. CSV'deki yorumları okuyup olumlu / olumsuz / nötr sayısını ekrana yazar."></textarea>
+  <label class="c-vio" for="veri">Programım hangi veriyi okuyacak?</label>
+  <p class="fh">Ajanı <b>ogrenci_paketi</b> klasöründe açacaksın. Örnek dosyalar <code>veri/</code> içinde hazır. Projene uyan varsa seç, yoksa ajana örnek veri ürettir.</p>
+  <select id="veri" data-k="veri" class="wide">
+    <option value="">Seç...</option>
+    <option value="veri/yorumlar.csv">veri/yorumlar.csv (id, yorum)</option>
+    <option value="veri/harcama.csv">veri/harcama.csv (tarih, yer, tutar)</option>
+    <option value="veri/notlar.csv">veri/notlar.csv (ders, not, devamsizlik)</option>
+    <option value="veri/etkinlik.csv">veri/etkinlik.csv (etkinlik, tarih, kategori)</option>
+    <option value="URET">Uygun dosya yok, ajan örnek veri üretsin</option>
+    <option value="YOK">Veri dosyası gerekmiyor</option>
+  </select>
   <label class="c-ora">Bilerek dışarıda bıraktığım 3 şey</label>
   <p class="fh">İlk sürümde yapmayacağın, ama aklında olan özellikler. Yazmak onları unutmanı değil, şimdi uğraşmamanı sağlar.</p>
   <div class="row"><input type="text" data-k="dis1" aria-label="Dışarıda 1" placeholder="Web arayüzü"></div>
@@ -170,7 +186,7 @@
 <section aria-labelledby="h6x">
   <div class="sh"><div class="n b-lime">6</div><h2 id="h6x">Çıktılar</h2></div>
   <p class="hint">Tuvalini kullanıma çevir.</p>
-  <p class="why"><b>AI brief'i:</b> terminaldeki AI ajanına yapıştıracağın iş tanımı. Kısıtlar içerir: bir seferde tek görev, önce plan, kapsam dışına çıkma.<br><b>README.md:</b> projenin vitrin sayfası. Klasörüne koy, ilk commit'te kullan.<br>Brief'i yapıştırdıktan sonra ajan önce plan yazmalı. Planı oku, mantıklıysa onayla.</p>
+  <p class="why"><b>AI brief'i:</b> terminaldeki AI ajanına yapıştıracağın iş tanımı. Kısıtlar içerir: bir seferde tek görev, önce plan, kapsam dışına çıkma.<br><b>README.md:</b> projenin vitrin sayfası. Klasörüne koy, ilk commit'te kullan.<br>Ajanı <b>ogrenci_paketi</b> klasöründe başlat. Brief'i yapıştırdıktan sonra ajan önce plan yazmalı. Planı oku, mantıklıysa onayla.</p>
   <div class="actions">
     <button type="button" id="bBrief">AI brief'ini kopyala</button>
     <button type="button" class="alt" id="bReadme">README.md indir</button>
@@ -257,11 +273,15 @@
     out.push('Proje: ' + (v('ad') || '[proje adı]'));
     out.push('Problem: ' + (sentence() || '[problem cümlesi]'));
     out.push('İlk sürüm (MVP): ' + (v('mvp') || '[MVP tek cümle]'));
+    var vd = v('veri');
+    if (vd === 'URET') out.push('Girdi: Elimde veri dosyası yok. Önce 10-20 satırlık, gerçekçi bir örnek CSV üret (örnek_veri.csv) ve programı ona göre yaz.');
+    else if (vd && vd !== 'YOK') out.push('Girdi dosyası: ' + vd + ' (bu klasörde hazır). Önce dosyayı oku, sütun adlarına ve biçimine bak, tahmin etme.');
     var dis = list('dis', 3); if (dis.length) out.push('Kapsam dışı (şimdi yapma): ' + dis.join('; '));
     var kab = list('kab', 3); if (kab.length) { out.push('Kabul ölçütleri:'); kab.forEach(function (k) { out.push('- ' + k); }); }
     var kir = list('kir', 3); if (kir.length) { out.push('Bu girdilerde çökmemeli ya da doğru davranmalı:'); kir.forEach(function (k) { out.push('- ' + k); }); }
     var g = list('bl', 5); if (g.length) { out.push('Görev listesi (sırayla):'); g.forEach(function (k, i) { out.push((i + 1) + '. ' + k); }); }
     out.push('');
+    out.push('Klasör: Bu klasördeki analiz.py ve veri/ dosyaları örnektir, değiştirme. Yeni dosyalarını bu klasöre oluştur.');
     out.push('Teknik: Python 3 kullan, mümkünse tek dosya, ek kütüphane kurdurma. Başlangıç seviyesindeyim, kodu kısa ve okunur tut.');
     out.push('Kurallar: Bir seferde yalnızca bir görev yap. Önce kısa bir plan yaz ve onayımı bekle. Her adımdan sonra nasıl çalıştıracağımı ve test edeceğimi söyle. Kapsam dışı maddelere dokunma.');
     return out.join('\n');
@@ -313,27 +333,27 @@
     data = {}; try { localStorage.removeItem(KEY); } catch (e) {} load(); render(); checks(); out.textContent = 'Brief burada görünecek.'; toast('Temizlendi');
   });
   var EXS = [
-    { ad: 'Yorum Analizcisi', kim: 'Kafe sahibi', durum: 'haftada 300 yorum gelirken', problem: 'hepsini okumaya vakti yok', sonuc: 'neyi düzelteceğine karar veremiyor',
+    { ad: 'Yorum Analizcisi', veri: 'veri/yorumlar.csv', kim: 'Kafe sahibi', durum: 'haftada 300 yorum gelirken', problem: 'hepsini okumaya vakti yok', sonuc: 'neyi düzelteceğine karar veremiyor',
       mvp: 'CSV dosyasındaki yorumları okur, olumlu / olumsuz / nötr sayısını ekrana yazar.', dis1: 'Web arayüzü', dis2: 'Kullanıcı girişi', dis3: 'Grafikler',
       kab1: '100 yorumu 5 saniyeden kısa sürede işler', kab2: 'Boş dosyada çökmez, anlamlı mesaj verir', kab3: 'Sonuç tek ekranda okunur',
       bl1: 'CSV dosyasını oku, satır sayısını yazdır', bl2: 'Yorumu olumlu / olumsuz / nötr etiketle', bl3: 'Etiketleri say, özeti yazdır', bl4: 'Boş dosyada mesaj ver, çökme', bl5: 'Sonucu rapor.txt dosyasına yaz',
       kir1: 'Boş dosya', kir2: 'Türkçe karakterli, tırnaklı satır', kir3: '1 milyon satır', h1: 'Problem + tuval + repo', h2: 'MVP: ilk çalışan sürüm', h3: 'Kır, test et, README yaz', h4: 'Yayınla, birine göster' },
-    { ad: 'Harcama Takipçisi', kim: 'Üniversite öğrencisi', durum: 'ayda 40\'tan fazla harcama yaparken', problem: 'paranın nereye gittiğini bilmiyor', sonuc: 'parası ay bitmeden tükeniyor',
+    { ad: 'Harcama Takipçisi', veri: 'veri/harcama.csv', kim: 'Üniversite öğrencisi', durum: 'ayda 40\'tan fazla harcama yaparken', problem: 'paranın nereye gittiğini bilmiyor', sonuc: 'parası ay bitmeden tükeniyor',
       mvp: 'harcama.csv dosyasını okur ve toplam harcamayı ekrana yazar.', dis1: 'Banka bağlantısı', dis2: 'Grafikler', dis3: 'Bütçe uyarısı',
       kab1: '100 harcamayı 2 saniyeden kısa sürede toplar', kab2: 'Tutar sütunu bozuksa çökmez, satırı atlayıp uyarır', kab3: 'Toplam kuruşu kuruşuna doğru',
       bl1: 'CSV dosyasını oku, satır sayısını yazdır', bl2: 'Tutarları sayıya çevir ve topla', bl3: 'Yere göre grupla, her yerin toplamını bul', bl4: 'En çok harcanan yeri yazdır', bl5: 'Bozuk satırda uyarı ver, devam et',
       kir1: 'Tutar sütununda yazı ("yirmi")', kir2: 'Ondalık virgülle (312,50)', kir3: 'Boş dosya', h1: 'Problem + tuval + repo', h2: 'MVP: toplam ve en çok harcanan yer', h3: 'Kır, test et, README yaz', h4: 'Arkadaşına dene, geri bildirim al' },
-    { ad: 'Not ve Devamsızlık Hesaplayıcı', kim: 'Birinci sınıf öğrencisi', durum: 'final haftasında 8 dersi birden takip ederken', problem: 'hangi dersten kaç puan gerektiğini hesaplayamıyor', sonuc: 'yanlış derse çalışıyor',
+    { ad: 'Not ve Devamsızlık Hesaplayıcı', veri: 'veri/notlar.csv', kim: 'Birinci sınıf öğrencisi', durum: 'final haftasında 8 dersi birden takip ederken', problem: 'hangi dersten kaç puan gerektiğini hesaplayamıyor', sonuc: 'yanlış derse çalışıyor',
       mvp: 'notlar.csv dosyasını okur, her dersin geçti / kaldı durumunu listeler.', dis1: 'Otomatik not çekme', dis2: 'Web arayüzü', dis3: 'Not tahmini',
       kab1: '8 dersi 1 saniyede listeler', kab2: 'Devamsızlığı 5\'i geçen derse uyarı verir', kab3: '0-100 dışı notta çökmez, hata mesajı verir',
       bl1: 'CSV dosyasını oku, ders sayısını yazdır', bl2: 'Her ders için geçti / kaldı hesapla', bl3: 'Devamsızlık sınırını kontrol et', bl4: 'Sonucu tablo olarak yazdır', bl5: 'Geçersiz not için hata mesajı ver',
       kir1: 'Not 105 ya da -3', kir2: 'Devamsızlık sütunu boş', kir3: 'Ders adında Türkçe karakter', h1: 'Problem + tuval + repo', h2: 'MVP: geçti / kaldı listesi', h3: 'Kır, test et, README yaz', h4: 'Sınıf arkadaşlarına dene' },
-    { ad: 'Etkinlik Hatırlatıcı', kim: 'Topluluk üyesi', durum: 'haftada 5 etkinlik duyurusu gelirken', problem: 'ilgilendiği etkinlikleri kaçırıyor', sonuc: 'katılmak istediği etkinliklerin yarısını kaçırıyor',
+    { ad: 'Etkinlik Hatırlatıcı', veri: 'veri/etkinlik.csv', kim: 'Topluluk üyesi', durum: 'haftada 5 etkinlik duyurusu gelirken', problem: 'ilgilendiği etkinlikleri kaçırıyor', sonuc: 'katılmak istediği etkinliklerin yarısını kaçırıyor',
       mvp: 'etkinlik.csv dosyasından seçtiğim kategorideki etkinlikleri tarihe göre sıralayıp listeler.', dis1: 'Mobil bildirim', dis2: 'Takvime ekleme', dis3: 'Kullanıcı hesabı',
       kab1: '100 etkinliği 1 saniyeden kısa sürede tarihe göre sıralar', kab2: 'Geçmiş tarihli etkinlik listede görünmez', kab3: 'Kategori büyük / küçük harf fark etmez',
       bl1: 'CSV dosyasını oku, etkinlik sayısını yazdır', bl2: 'Kategoriye göre filtrele', bl3: 'Tarihe göre sırala', bl4: 'Geçmiş etkinlikleri ele', bl5: 'Listeyi okunur biçimde yazdır',
       kir1: 'Tarih formatı bozuk (31.13.2026)', kir2: 'Aynı etkinlik iki kez', kir3: 'Kategori "Yapay Zeka" / "yapay zeka"', h1: 'Problem + tuval + repo', h2: 'MVP: filtre ve sıralama', h3: 'Kır, test et, README yaz', h4: 'Kulüp grubunda paylaş' },
-    { ad: 'Çalışma Serisi Takipçisi', kim: 'Sınava hazırlanan öğrenci', durum: 'her akşam 1 saat çalışmayı planlarken', problem: 'planı 3. günde bırakıyor', sonuc: 'sınava hazırlıksız giriyor',
+    { ad: 'Çalışma Serisi Takipçisi', veri: 'URET', kim: 'Sınava hazırlanan öğrenci', durum: 'her akşam 1 saat çalışmayı planlarken', problem: 'planı 3. günde bırakıyor', sonuc: 'sınava hazırlıksız giriyor',
       mvp: 'Her gün çalıştım / çalışmadım kaydeder, üst üste kaç gün çalıştığını (seri) gösterir.', dis1: 'Bildirim', dis2: 'Grafikler', dis3: 'Arkadaşla yarış',
       kab1: '30 güne kadar seriyi doğru sayar (arada boş gün seriyi sıfırlar)', kab2: 'Ertesi gün kaldığı yerden devam eder', kab3: 'Kayıt dosyası yoksa ilk çalıştırmada oluşturur',
       bl1: 'Bugünü "çalıştım" olarak kaydet', bl2: 'Kaydı dosyaya yaz', bl3: 'Dosyadan kayıtları oku', bl4: 'Üst üste gün sayısını (seri) hesapla', bl5: 'Dosya yoksa oluştur, seriyi ekrana yaz',
