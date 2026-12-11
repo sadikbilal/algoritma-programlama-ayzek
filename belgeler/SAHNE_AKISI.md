@@ -96,6 +96,19 @@ Ekrandaki numara **1, 2, 3, 4, 7, 8, 9...** diye atlar, normal.
 | 14–18 | Çalışıyorsa **commit**, sonra görev 2 | Git yoksa commit'i atla |
 | 18–22 | Yanındakine göster ve anlat | 2–3 kişiyi sesli anlattır |
 
+**Başlarken (ilk dakika):** Herkese söyle: "Klasörde `ls` (Windows: `dir`) yazın, `veri/` görünüyor mu? Görünmüyorsa yanlış klasördesiniz." Ajan veri dosyasını bulamazsa kendi dosyasını uydurur, sütunlar ve tarih biçimi gerçek dosyadan farklı olur.
+
+**Her görevde (en önemli kural):** "Ajanın verdiği test komutunu **kendiniz çalıştırın**, çıktıyı okuyun. 'Devam' yazmadan önce bir kez bakın." Ajan "doğruladım" der, doğrulanmış sayılması için sen doğrulamalısın. Bu, dersin ana mesajı.
+
+**Erken bitirenler için (MVP 22 dk dolmadan hazırsa):**
+1. Tuvaldeki **3 kırıcı girdiyi** kendi ürününde dene. Kırma yarışına zaten hazırlanmış olursun.
+2. Tuvalden **README.md indir**, klasöre koy.
+3. `git init`, `git add .`, `git commit -m "mvp hazir"` (Git yoksa atla).
+4. **6. görevi kendin yaz** ve ajana ver, "önce plan" diyerek. Ürününü bir adım ileri taşı.
+5. Yanındakinin ürününü kırmaya çalış.
+
+**Gerçek dosyayla kırma örneği (etkinlik ürünü):** Ajan tarihi `GG.AA.YYYY` varsaymışsa `veri/etkinlik.csv` (`2026-12-12` biçimi) ile denettir. Tüm tarihler "geçersiz" sayılıp atlanır. "Çalıştı ama yanlış söylüyor" örneği.
+
 **Sık sorunlar:**
 | Gördüğün | Söyleyeceğin |
 |---|---|
