@@ -295,7 +295,7 @@ claude</code><button class="copy">Kopyala</button></pre>
   <h4>3.2 · Projects iznini ekle</h4>
   <p>Varsayılan giriş GitHub Projects'e (görev tahtası) dokunamaz. Backlog kuracağımız için izni ekle:</p>
   <pre><code>gh auth refresh -s project</code><button class="copy">Kopyala</button></pre>
-  <p>Tarayıcıda yine onay verirsin.</p>
+  <p>Tarayıcıda yine onay verirsin: ekranda çıkan kodu açılan sayfaya yapıştır. Bu adımı atlarsan Projects komutları <code>missing required scopes</code> hatası verir.</p>
 
   <h4>3.3 · Kontrol et</h4>
   <pre><code>gh auth status</code><button class="copy">Kopyala</button></pre>
@@ -357,7 +357,8 @@ cd benim-projem</code><button class="copy">Kopyala</button></pre>
   <pre class="out"><code>Backlog  →  Todo  →  In Progress  →  Done</code></pre>
   <details><summary>Terminalden yapmak istersen</summary><div>
     <pre><code>gh project create --owner "@me" --title "Benim Projem Backlog"</code><button class="copy">Kopyala</button></pre>
-    <p>Çıktıdaki proje numarasını not al, sonra repoya bağla: <code>gh project link NUMARA --repo KULLANICI_ADIN/benim-projem</code></p>
+    <p>Çıktıdaki proje <b>numarasını</b> (<code>number</code>) not al, sonra repoya bağla. Burada <code>@me</code> değil, <b>kullanıcı adını</b> yaz:</p>
+    <pre><code>gh project link NUMARA --owner KULLANICI_ADIN --repo KULLANICI_ADIN/benim-projem</code><button class="copy">Kopyala</button></pre>
   </div></details>
 
   <h4>5.2 · Projeyi repoya bağla</h4>
@@ -513,8 +514,14 @@ git pull</code><button class="copy">Kopyala</button></pre>
     <p>Terminali tamamen kapat, yeniden aç. Kurulumdan hemen sonra yeni komutlar eski pencerede tanınmaz. Olmadıysa aracı yeniden kur.</p></div></details>
   <details><summary><code>gh: To use GitHub CLI, run: gh auth login</code></summary><div>
     <p>Giriş yapmamışsın. <code>gh auth login</code> çalıştır (3. adım).</p></div></details>
-  <details><summary><code>gh project ...</code> veya <code>--project</code> yetki hatası veriyor</summary><div>
-    <p><code>gh auth refresh -s project</code> çalıştır, tarayıcıda onay ver.</p></div></details>
+  <details><summary><code>gh project ...</code> veya <code>--project</code> yetki hatası veriyor (<code>missing required scopes</code>)</summary><div>
+    <p>Yetkiyi ekle ve tarayıcıda onay ver:</p>
+    <pre><code>gh auth refresh -h github.com -s project</code><button class="copy">Kopyala</button></pre>
+    <p>Komutu kod editörünün (IDE) içindeki bir terminalden çalıştırırsan <code>--hostname required</code> hatası alabilirsin. Yukarıdaki <code>-h github.com</code> bunu çözer.</p></div></details>
+  <details><summary><code>gh project link</code> "different owner from @me" diyor</summary><div>
+    <p><code>@me</code> yerine GitHub kullanıcı adını yaz: <code>--owner KULLANICI_ADIN</code>.</p></div></details>
+  <details><summary>Issue'yu açtım ama tahtada hemen görünmüyor</summary><div>
+    <p>Birkaç saniye bekle ve sayfayı yenile. Yeni eklenen kart, 5. adımdaki otomasyona göre Backlog ya da Todo sütununa düşer.</p></div></details>
   <details><summary><code>git push</code> kullanıcı adı ve şifre soruyor</summary><div>
     <p><code>gh auth login</code> sırasında "Authenticate Git" sorusuna <b>Yes</b> demeyi atlamışsın. Şunu çalıştır:</p>
     <pre><code>gh auth setup-git</code><button class="copy">Kopyala</button></pre></div></details>
