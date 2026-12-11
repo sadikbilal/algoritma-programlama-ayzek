@@ -65,6 +65,7 @@
   .chk2 div { padding:8px 12px; border-radius:10px; border:1px solid var(--ln); color:var(--mu); }
   .chk2 div.ok { border-color:rgba(198,240,104,.5); color:var(--lime); background:rgba(198,240,104,.07); }
   .chk2 div.no { border-color:rgba(255,122,79,.5); color:var(--ora); background:rgba(255,122,79,.07); }
+  select { font:inherit; font-size:14px; background:var(--s2); color:var(--tx); border:1px solid var(--ln); border-radius:10px; padding:9px 10px; max-width:190px; }
   footer { text-align:center; color:var(--mu); font-size:13px; padding:10px 18px 40px; }
   a { color:var(--cyan); }
   @media print {
@@ -84,12 +85,13 @@
     <div><b>2 · KONTROL ET</b>Sayfa yazdıklarına anında bakar: ölçülebilir mi, tek iş mi? Kırmızıyı yeşile çevir.</div>
     <div><b>3 · KULLAN</b>6. bölümde AI ajanına verilecek brief'i kopyala ya da README.md indir.</div>
   </div>
-  <p class="fh">Fikrin yoksa sağ üstteki <b>Örnek doldur</b> düğmesiyle örnek bir proje gör, sonra kendi projenle değiştir.</p>
+  <p class="fh">Fikrin yoksa üstteki listeden 5 örnekten birini seçip <b>Örnek doldur</b>'a bas, nasıl yazıldığını gör, sonra kendi projenle değiştir.</p>
 </div></header>
 
 <div class="bar"><div class="wrap">
   <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
   <div class="pct mono" id="ptxt" aria-live="polite">0 / 0</div>
+  <select id="exsel" aria-label="Örnek proje seç"><option value="0">Yorum Analizcisi</option><option value="1">Harcama Takipçisi</option><option value="2">Not ve Devamsızlık</option><option value="3">Etkinlik Hatırlatıcı</option><option value="4">Alışkanlık Takipçisi</option></select>
   <button class="alt" id="ex" type="button">Örnek doldur</button>
 </div></div>
 
@@ -179,7 +181,7 @@
 </section>
 
 </div></main>
-<footer>Bu sayfa verilerini yalnızca kendi tarayıcında saklar, hiçbir yere göndermez.<br><a href="./">← Başlangıç paketi</a></footer>
+<footer>Bu sayfa verilerini yalnızca kendi tarayıcında saklar, hiçbir yere göndermez.<br><a href="./" target="_blank" rel="noopener">← Başlangıç paketi</a></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -310,14 +312,37 @@
     if (!confirm('Tüm alanlar silinsin mi?')) return;
     data = {}; try { localStorage.removeItem(KEY); } catch (e) {} load(); render(); checks(); out.textContent = 'Brief burada görünecek.'; toast('Temizlendi');
   });
-  document.getElementById('ex').addEventListener('click', function () {
-    if (textKeys.some(function (f) { return f.value.trim(); }) && !confirm('Mevcut yazdıkların örnekle değişsin mi?')) return;
-    var ex = { ad: 'Yorum Analizcisi', kim: 'Kafe sahibi', durum: 'haftada 300 yorum gelirken', problem: 'hepsini okumaya vakti yok', sonuc: 'neyi düzelteceğine karar veremiyor',
+  var EXS = [
+    { ad: 'Yorum Analizcisi', kim: 'Kafe sahibi', durum: 'haftada 300 yorum gelirken', problem: 'hepsini okumaya vakti yok', sonuc: 'neyi düzelteceğine karar veremiyor',
       mvp: 'CSV dosyasındaki yorumları okur, olumlu / olumsuz / nötr sayısını ekrana yazar.', dis1: 'Web arayüzü', dis2: 'Kullanıcı girişi', dis3: 'Grafikler',
       kab1: '100 yorumu 5 saniyeden kısa sürede işler', kab2: 'Boş dosyada çökmez, anlamlı mesaj verir', kab3: 'Sonuç tek ekranda okunur',
       bl1: 'CSV dosyasını oku, satır sayısını yazdır', bl2: 'Yorumu olumlu / olumsuz / nötr etiketle', bl3: 'Etiketleri say, özeti yazdır', bl4: 'Boş dosyada mesaj ver, çökme', bl5: 'Sonucu rapor.txt dosyasına yaz',
-      kir1: 'Boş dosya', kir2: 'Türkçe karakterli, tırnaklı satır', kir3: '1 milyon satır', h1: 'Problem + tuval + repo', h2: 'MVP: ilk çalışan sürüm', h3: 'Kır, test et, README yaz', h4: 'Yayınla, birine göster' };
-    data = ex; load(); save(); render(); checks(); toast('Örnek dolduruldu');
+      kir1: 'Boş dosya', kir2: 'Türkçe karakterli, tırnaklı satır', kir3: '1 milyon satır', h1: 'Problem + tuval + repo', h2: 'MVP: ilk çalışan sürüm', h3: 'Kır, test et, README yaz', h4: 'Yayınla, birine göster' },
+    { ad: 'Harcama Takipçisi', kim: 'Üniversite öğrencisi', durum: 'ayda 40\'tan fazla harcama yaparken', problem: 'paranın nereye gittiğini bilmiyor', sonuc: 'parası ay bitmeden tükeniyor',
+      mvp: 'harcama.csv dosyasını okur ve toplam harcamayı ekrana yazar.', dis1: 'Banka bağlantısı', dis2: 'Grafikler', dis3: 'Bütçe uyarısı',
+      kab1: '100 harcamayı 2 saniyeden kısa sürede toplar', kab2: 'Tutar sütunu bozuksa çökmez, satırı atlayıp uyarır', kab3: 'Toplam kuruşu kuruşuna doğru',
+      bl1: 'CSV dosyasını oku, satır sayısını yazdır', bl2: 'Tutarları sayıya çevir ve topla', bl3: 'Yere göre grupla, her yerin toplamını bul', bl4: 'En çok harcanan yeri yazdır', bl5: 'Bozuk satırda uyarı ver, devam et',
+      kir1: 'Tutar sütununda yazı ("yirmi")', kir2: 'Ondalık virgülle (312,50)', kir3: 'Boş dosya', h1: 'Problem + tuval + repo', h2: 'MVP: toplam ve en çok harcanan yer', h3: 'Kır, test et, README yaz', h4: 'Arkadaşına dene, geri bildirim al' },
+    { ad: 'Not ve Devamsızlık Hesaplayıcı', kim: 'Birinci sınıf öğrencisi', durum: 'final haftasında 8 dersi birden takip ederken', problem: 'hangi dersten kaç puan gerektiğini hesaplayamıyor', sonuc: 'yanlış derse çalışıyor',
+      mvp: 'notlar.csv dosyasını okur, her dersin geçti / kaldı durumunu listeler.', dis1: 'Otomatik not çekme', dis2: 'Web arayüzü', dis3: 'Not tahmini',
+      kab1: '8 dersi 1 saniyede listeler', kab2: 'Devamsızlığı 5\'i geçen derse uyarı verir', kab3: '0-100 dışı notta çökmez, hata mesajı verir',
+      bl1: 'CSV dosyasını oku, ders sayısını yazdır', bl2: 'Her ders için geçti / kaldı hesapla', bl3: 'Devamsızlık sınırını kontrol et', bl4: 'Sonucu tablo olarak yazdır', bl5: 'Geçersiz not için hata mesajı ver',
+      kir1: 'Not 105 ya da -3', kir2: 'Devamsızlık sütunu boş', kir3: 'Ders adında Türkçe karakter', h1: 'Problem + tuval + repo', h2: 'MVP: geçti / kaldı listesi', h3: 'Kır, test et, README yaz', h4: 'Sınıf arkadaşlarına dene' },
+    { ad: 'Etkinlik Hatırlatıcı', kim: 'Topluluk üyesi', durum: 'haftada 5 etkinlik duyurusu gelirken', problem: 'ilgilendiği etkinlikleri kaçırıyor', sonuc: 'katılmak istediği etkinliklerin yarısını kaçırıyor',
+      mvp: 'etkinlik.csv dosyasından seçtiğim kategorideki etkinlikleri tarihe göre sıralayıp listeler.', dis1: 'Mobil bildirim', dis2: 'Takvime ekleme', dis3: 'Kullanıcı hesabı',
+      kab1: '100 etkinliği 1 saniyeden kısa sürede tarihe göre sıralar', kab2: 'Geçmiş tarihli etkinlik listede görünmez', kab3: 'Kategori büyük / küçük harf fark etmez',
+      bl1: 'CSV dosyasını oku, etkinlik sayısını yazdır', bl2: 'Kategoriye göre filtrele', bl3: 'Tarihe göre sırala', bl4: 'Geçmiş etkinlikleri ele', bl5: 'Listeyi okunur biçimde yazdır',
+      kir1: 'Tarih formatı bozuk (31.13.2026)', kir2: 'Aynı etkinlik iki kez', kir3: 'Kategori "Yapay Zeka" / "yapay zeka"', h1: 'Problem + tuval + repo', h2: 'MVP: filtre ve sıralama', h3: 'Kır, test et, README yaz', h4: 'Kulüp grubunda paylaş' },
+    { ad: 'Çalışma Serisi Takipçisi', kim: 'Sınava hazırlanan öğrenci', durum: 'her akşam 1 saat çalışmayı planlarken', problem: 'planı 3. günde bırakıyor', sonuc: 'sınava hazırlıksız giriyor',
+      mvp: 'Her gün çalıştım / çalışmadım kaydeder, üst üste kaç gün çalıştığını (seri) gösterir.', dis1: 'Bildirim', dis2: 'Grafikler', dis3: 'Arkadaşla yarış',
+      kab1: '30 güne kadar seriyi doğru sayar (arada boş gün seriyi sıfırlar)', kab2: 'Ertesi gün kaldığı yerden devam eder', kab3: 'Kayıt dosyası yoksa ilk çalıştırmada oluşturur',
+      bl1: 'Bugünü "çalıştım" olarak kaydet', bl2: 'Kaydı dosyaya yaz', bl3: 'Dosyadan kayıtları oku', bl4: 'Üst üste gün sayısını (seri) hesapla', bl5: 'Dosya yoksa oluştur, seriyi ekrana yaz',
+      kir1: 'Aynı gün iki kez kayıt', kir2: 'Bir gün atlayıp devam', kir3: 'Bozuk ya da boş kayıt dosyası', h1: 'Problem + tuval + repo', h2: 'MVP: kayıt ve seri', h3: 'Kır, test et, README yaz', h4: '7 gün kullan, sonucu yaz' }
+  ];
+  document.getElementById('ex').addEventListener('click', function () {
+    if (textKeys.some(function (f) { return f.value.trim(); }) && !confirm('Mevcut yazdıkların örnekle değişsin mi?')) return;
+    var i = parseInt(document.getElementById('exsel').value, 10) || 0;
+    data = JSON.parse(JSON.stringify(EXS[i])); load(); save(); render(); checks(); toast('Örnek dolduruldu: ' + EXS[i].ad);
   });
 
   load(); render(); checks();
