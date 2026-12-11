@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yol Haritası · Kendi Projen, Kendi Backlogun, Kendi AI Ajanın</title>
+<meta name="description" content="AI ajanlarını kur, GitHub hesabına bağla, repo aç, GitHub Projects ile kendi backlogunu oluştur ve düzgün issue yaz. Adım adım, etkileşimli yol haritası.">
+<style>
+  :root { --bg:#070a1a; --s1:#0f1530; --s2:#171f45; --ln:#2a3566; --tx:#f4f6ff; --mu:#9aa5cf; --soft:#c3caea; --lime:#c6f068; --cyan:#3de0f5; --vio:#8c7cff; --ora:#ff7a4f; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--tx); line-height:1.6; font-size:17px;
+    background-image:radial-gradient(circle at 85% -5%, rgba(140,124,255,.30), transparent 42%), radial-gradient(circle at -5% 35%, rgba(61,224,245,.10), transparent 40%); background-attachment:fixed; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+  .mono, code, pre, .eyebrow, .tag { font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace; }
+  a { color:var(--cyan); }
+  nav.top { position:sticky; top:0; z-index:5; background:rgba(7,10,26,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--ln); }
+  nav.top .wrap { display:flex; gap:4px 16px; overflow-x:auto; padding-top:10px; padding-bottom:10px; white-space:nowrap; font-size:14px; align-items:center; }
+  nav.top a { color:var(--mu); text-decoration:none; font-weight:600; }
+  nav.top a:hover { color:var(--lime); }
+  nav.top .pg { margin-left:auto; color:var(--lime); font-family:ui-monospace,Consolas,monospace; font-weight:700; font-size:13px; }
+  .bar { height:3px; background:var(--ln); }
+  .bar i { display:block; height:100%; width:0; background:var(--lime); transition:width .3s; }
+  .hero { padding:46px 0 26px; }
+  .eyebrow { color:var(--lime); font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+  h1 { font-size:clamp(32px,6.5vw,52px); line-height:1.07; margin:12px 0 14px; letter-spacing:-.02em; }
+  h1 em, h2 em { color:var(--lime); font-style:normal; }
+  .lead { font-size:19px; color:var(--soft); max-width:62ch; margin:0 0 22px; }
+  .btn { display:inline-block; background:var(--lime); color:#070a1a; font-weight:800; text-decoration:none; padding:13px 22px; border-radius:12px; font-size:16px; border:0; cursor:pointer; font-family:inherit; }
+  .btn.alt { background:var(--s2); color:var(--tx); border:1px solid var(--ln); }
+  .btn:focus-visible, .tab:focus-visible, .copy:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:3px solid var(--vio); outline-offset:2px; }
+  section { margin:46px 0; scroll-margin-top:60px; }
+  h2 { font-size:clamp(24px,4.5vw,32px); line-height:1.15; margin:0 0 8px; letter-spacing:-.01em; }
+  .sub { color:var(--mu); margin:0 0 20px; max-width:64ch; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .card { background:var(--s1); border:1px solid var(--ln); border-radius:16px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--soft); font-size:15.5px; }
+  .card .k { font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px; display:block; font-family:ui-monospace,Consolas,monospace; }
+  .c-lime{color:var(--lime)} .c-cyan{color:var(--cyan)} .c-vio{color:var(--vio)} .c-ora{color:var(--ora)}
+  /* os switch */
+  .osbox { background:var(--s1); border:1px solid var(--ln); border-radius:16px; padding:16px 18px; display:flex; gap:12px 18px; align-items:center; flex-wrap:wrap; }
+  .osbox b { font-size:15px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+  .tab { border:1px solid var(--ln); background:var(--s2); border-radius:99px; padding:8px 16px; font:inherit; font-weight:700; cursor:pointer; color:var(--soft); font-size:15px; }
+  .tab[aria-selected="true"] { background:var(--lime); border-color:var(--lime); color:#070a1a; }
+  body[data-os="win"] .os:not(.win), body[data-os="mac"] .os:not(.mac), body[data-os="lin"] .os:not(.lin) { display:none; }
+  /* roadmap map */
+  .map { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .map a { display:flex; gap:14px; align-items:center; background:var(--s1); border:1px solid var(--ln); border-radius:14px; padding:12px 16px; text-decoration:none; color:var(--tx); }
+  .map a:hover { border-color:var(--lime); }
+  .map .n { flex:none; width:34px; height:34px; border-radius:50%; background:var(--s2); border:2px solid var(--c,var(--lime)); display:grid; place-items:center; font-weight:800; font-size:14px; color:var(--c,var(--lime)); }
+  .map .done .n { background:var(--lime); color:#070a1a; }
+  .map b { display:block; font-size:16px; }
+  .map small { color:var(--mu); font-size:14px; }
+  /* steps */
+  .step { background:var(--s1); border:1px solid var(--ln); border-radius:18px; padding:22px; margin:0 0 20px; scroll-margin-top:60px; }
+  .step.isdone { border-color:rgba(198,240,104,.55); }
+  .sh { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .num { flex:none; width:40px; height:40px; border-radius:50%; background:var(--lime); color:#070a1a; font-weight:800; display:grid; place-items:center; }
+  .step h3 { margin:0; font-size:21px; line-height:1.25; }
+  .time { margin-left:auto; flex:none; font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--mu); border:1px solid var(--ln); border-radius:99px; padding:3px 10px; }
+  .why { color:var(--mu); font-size:15px; margin:0 0 14px 54px; }
+  @media(max-width:600px){ .why { margin-left:0; } .time { display:none; } }
+  .step h4 { margin:20px 0 6px; font-size:16px; color:var(--cyan); font-family:ui-monospace,Consolas,monospace; letter-spacing:.04em; }
+  .step p { margin:8px 0; }
+  .step ol, .step ul { margin:8px 0; padding-left:22px; color:var(--soft); }
+  .step li { margin:4px 0; }
+  pre { background:#05071a; border:1px solid var(--ln); color:#fff; border-radius:12px; padding:16px; padding-right:90px; overflow-x:auto; margin:10px 0; font-size:15px; position:relative; }
+  pre.out { padding-right:16px; color:var(--soft); }
+  code { font-size:.92em; color:var(--lime); }
+  pre code { color:inherit; font-size:inherit; }
+  .g { color:var(--lime); } .m2 { color:#7f8bb8; }
+  .copy { position:absolute; top:8px; right:8px; border-radius:8px; padding:6px 11px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; background:var(--s2); color:var(--tx); border:1px solid var(--ln); }
+  .note { border-radius:12px; padding:12px 14px; margin:12px 0 0; font-size:15px; border:1px solid; }
+  .ok { background:rgba(198,240,104,.08); border-color:rgba(198,240,104,.4); }
+  .warn { background:rgba(255,122,79,.08); border-color:rgba(255,122,79,.4); }
+  .info { background:rgba(140,124,255,.10); border-color:var(--vio); }
+  .check { margin-top:16px; display:flex; gap:12px; align-items:center; background:rgba(198,240,104,.07); border:1px dashed rgba(198,240,104,.5); border-radius:12px; padding:12px 14px; }
+  .check input { width:24px; height:24px; accent-color:var(--lime); flex:none; }
+  .check label { cursor:pointer; font-weight:700; }
+  .check small { display:block; font-weight:400; color:var(--mu); font-size:14px; }
+  /* tables */
+  .tw { overflow-x:auto; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:9px 12px; border:1px solid var(--ln); vertical-align:top; }
+  th { background:var(--s2); color:var(--soft); font-size:13px; letter-spacing:.06em; text-transform:uppercase; }
+  td { color:var(--soft); }
+  .bad { color:var(--ora); } .good { color:var(--lime); }
+  /* details */
+  details { background:var(--s1); border:1px solid var(--ln); border-radius:14px; margin:0 0 10px; }
+  .step details { background:var(--bg); }
+  summary { cursor:pointer; padding:14px 18px; font-weight:700; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  summary::after { content:"+"; color:var(--lime); font-family:ui-monospace,monospace; font-size:20px; line-height:1; }
+  details[open] summary::after { content:"−"; }
+  summary::-webkit-details-marker { display:none; }
+  details > div { padding:0 18px 16px; color:var(--soft); font-size:15.5px; }
+  details > div p { margin:6px 0; }
+  /* builder */
+  .builder { background:var(--bg); border:1px solid var(--vio); border-radius:16px; padding:18px; margin:14px 0; }
+  .builder h4 { margin-top:0 !important; color:var(--lime) !important; }
+  .builder label { display:block; font-weight:700; font-size:14px; margin:12px 0 4px; color:var(--soft); }
+  .builder input[type=text], .builder textarea, .builder select { width:100%; background:#05071a; color:var(--tx); border:1px solid var(--ln); border-radius:10px; padding:10px 12px; font:inherit; font-size:15px; }
+  .builder textarea { min-height:90px; resize:vertical; }
+  .builder .row { display:grid; gap:12px; grid-template-columns:1fr 1fr; }
+  @media(max-width:600px){ .builder .row { grid-template-columns:1fr; } }
+  dl { margin:0; display:grid; gap:10px; }
+  dl > div { background:var(--s1); border:1px solid var(--ln); border-radius:14px; padding:14px 18px; }
+  dt { font-weight:800; color:var(--lime); font-family:ui-monospace,Consolas,monospace; font-size:15px; }
+  dd { margin:4px 0 0; color:var(--soft); font-size:15.5px; }
+  .fin { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+  .fin li { display:flex; gap:14px; align-items:flex-start; background:var(--s1); border:1px solid var(--ln); border-radius:14px; padding:14px 16px; }
+  .fin input { flex:none; width:24px; height:24px; accent-color:var(--lime); margin-top:2px; }
+  .fin label { cursor:pointer; }
+  footer { text-align:center; color:var(--mu); font-size:13px; padding:20px 20px 50px; border-top:1px solid var(--ln); margin-top:30px; }
+  kbd { font-family:ui-monospace,Consolas,monospace; background:var(--s2); border:1px solid var(--ln); border-bottom-width:2px; border-radius:6px; padding:1px 7px; font-size:.9em; }
+  @media print { body { background:#fff; color:#000; } nav.top, .copy, .builder { display:none; } .card, .step, details, dl>div, .fin li { background:#fff; border-color:#999; } }
+</style>
+</head>
+<body data-os="win">
+
+<nav class="top" aria-label="Sayfa bölümleri">
+  <div class="wrap">
+    <a href="#harita">Harita</a><a href="#a0">Hesaplar</a><a href="#a1">Araçlar</a><a href="#a2">AI ajanı</a><a href="#a3">GitHub bağlantısı</a><a href="#a4">Repo</a><a href="#a5">Backlog</a><a href="#a6">Issue</a><a href="#a7">Döngü</a><a href="#a8">Sorunlar</a>
+    <span class="pg" id="pg" aria-live="polite">0 / 9</span>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+</nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">AYZEK · Algoritma ve Programlama · 2026–2027</div>
+  <h1>Kendi projen, kendi <em>backlogun</em>, kendi AI ajanın</h1>
+  <p class="lead">Sınıfta gördüğün akışı bu sefer kendi başına yapacaksın: AI ajanlarını kur, GitHub hesabınla çalıştır, repo aç, GitHub Projects'te kendi görev tahtanı kur ve düzgün issue'lar yaz. Sırayla git, her adımın sonunda "tamam" diye işaretle. İşaretlediklerin bu tarayıcıda kalır.</p>
+  <div class="osbox">
+    <b>Bilgisayarın hangisi?</b>
+    <div class="tabs" role="tablist" aria-label="İşletim sistemi">
+      <button class="tab" role="tab" data-os="win" aria-selected="true">Windows</button>
+      <button class="tab" role="tab" data-os="mac" aria-selected="false">macOS</button>
+      <button class="tab" role="tab" data-os="lin" aria-selected="false">Linux</button>
+    </div>
+    <span style="color:var(--mu);font-size:14px">Komutlar buna göre değişir.</span>
+  </div>
+  <p style="margin:18px 0 0"><a class="btn" href="#a0">Başla →</a></p>
+</div></header>
+
+<main><div class="wrap">
+
+<section id="harita" aria-labelledby="h-h">
+  <h2 id="h-h">Yol <em>haritası</em></h2>
+  <p class="sub">Toplam 1,5–2 saat. Kurulumlar internet hızına göre uzayabilir. Bir yerde 10 dakikadan fazla takılma: arkadaşına sor ya da hata mesajını AI ajanına yapıştır.</p>
+  <ol class="map" id="map">
+    <li><a href="#a0" style="--c:var(--ora)" data-for="a0"><span class="n">0</span><span><b>Hesaplar</b><small>GitHub hesabı, öğrenci avantajı</small></span></a></li>
+    <li><a href="#a1" style="--c:var(--cyan)" data-for="a1"><span class="n">1</span><span><b>Temel araçlar</b><small>git, gh, Node.js</small></span></a></li>
+    <li><a href="#a2" style="--c:var(--vio)" data-for="a2"><span class="n">2</span><span><b>AI ajanını kur</b><small>Claude Code, Codex, Antigravity CLI ve IDE, Cursor, VS Code</small></span></a></li>
+    <li><a href="#a3" style="--c:var(--lime)" data-for="a3"><span class="n">3</span><span><b>Ajanı GitHub hesabına bağla</b><small>Tek girişle tüm ajanlar senin adına çalışır</small></span></a></li>
+    <li><a href="#a4" style="--c:var(--ora)" data-for="a4"><span class="n">4</span><span><b>GitHub'da repo aç</b><small>Bilgisayarında ve GitHub'da aynı proje</small></span></a></li>
+    <li><a href="#a5" style="--c:var(--cyan)" data-for="a5"><span class="n">5</span><span><b>GitHub Projects ile backlog</b><small>Kendi görev tahtan</small></span></a></li>
+    <li><a href="#a6" style="--c:var(--vio)" data-for="a6"><span class="n">6</span><span><b>İyi issue yazmak</b><small>Şablon, örnekler, issue ve istem üretici</small></span></a></li>
+    <li><a href="#a7" style="--c:var(--lime)" data-for="a7"><span class="n">7</span><span><b>Çalışma döngüsü</b><small>Issue → ajan → doğrulama → PR → Done</small></span></a></li>
+    <li><a href="#a8" style="--c:var(--ora)" data-for="a8"><span class="n">8</span><span><b>Sorun giderme ve güvenlik</b><small>Takılınca ne yapılır, nelere dikkat edilir</small></span></a></li>
+  </ol>
+</section>
+
+<!-- ADIM 0 -->
+<section class="step" id="a0" data-step>
+  <div class="sh"><div class="num">0</div><h3>GitHub hesabını hazırla</h3><span class="time">~10 dk</span></div>
+  <p class="why">GitHub, kodunun ve görev listenin yaşayacağı yer. Ajanların da senin hesabınla çalışacak.</p>
+  <ol>
+    <li><a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">github.com/signup</a> adresinden hesap aç. Kullanıcı adını CV'nde de kullanabileceğin ciddi bir şey seç (<code>cool_hacker_99</code> yerine <code>ad-soyad</code>).</li>
+    <li><b>Üniversite e-postanı</b> ekle: <i>Settings → Emails → Add email address</i>, gelen doğrulama linkine tıkla.</li>
+    <li><b>İki adımlı doğrulamayı</b> aç: <i>Settings → Password and authentication</i>. Kodunu yazdığın hesap çalınırsa her şeyin gider.</li>
+    <li><a href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">GitHub Student Developer Pack</a> için başvur. Onaylanırsa GitHub Copilot Pro dahil bazı araçlar ücretsiz olabilir. Onay birkaç gün sürebilir, <b>beklemeden devam et</b>.</li>
+  </ol>
+  <div class="note ok">✔ github.com'a giriş yapıp profil sayfanı görüyorsan bu adım tamam.</div>
+  <div class="check"><input type="checkbox" id="d0" data-done><label for="d0">Bu adımı bitirdim<small>İşaretlersen yukarıdaki ilerleme çubuğu güncellenir.</small></label></div>
+</section>
+
+<!-- ADIM 1 -->
+<section class="step" id="a1" data-step>
+  <div class="sh"><div class="num">1</div><h3>Temel araçları kur</h3><span class="time">~15 dk</span></div>
+  <p class="why">AI ajanlarının hepsi arka planda <code>git</code> kullanır. GitHub'la konuşan komut satırı aracı da <code>gh</code> (GitHub CLI). Önce bunları kuruyoruz.</p>
+
+  <h4>Terminali aç</h4>
+  <p class="os win">Başlat menüsünde <b>Terminal</b> ya da <b>PowerShell</b> yaz ve aç.</p>
+  <p class="os mac"><kbd>Cmd</kbd> + <kbd>Boşluk</kbd> bas, <b>Terminal</b> yaz ve aç.</p>
+  <p class="os lin"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> ile terminali aç.</p>
+
+  <h4>Kurulum komutları</h4>
+  <div class="os win">
+    <p>Sırayla çalıştır (her biri birkaç dakika sürebilir):</p>
+    <pre><code>winget install --id Git.Git -e
+winget install --id GitHub.cli -e
+winget install --id OpenJS.NodeJS.LTS -e</code><button class="copy">Kopyala</button></pre>
+    <div class="note warn"><b>Önemli:</b> Kurulum bitince terminali <b>tamamen kapatıp yeniden aç</b>. Yoksa yeni komutları tanımaz.</div>
+  </div>
+  <div class="os mac">
+    <p>Önce Homebrew yoksa <a href="https://brew.sh" target="_blank" rel="noopener noreferrer">brew.sh</a> sayfasındaki tek satırı çalıştır. Sonra:</p>
+    <pre><code>brew install git gh node</code><button class="copy">Kopyala</button></pre>
+    <div class="note warn">Kurulum bitince terminali kapatıp yeniden aç.</div>
+  </div>
+  <div class="os lin">
+    <p>Ubuntu / Debian için:</p>
+    <pre><code>sudo apt update
+sudo apt install -y git nodejs npm</code><button class="copy">Kopyala</button></pre>
+    <p><code>gh</code> için dağıtımına uygun komutlar: <a href="https://github.com/cli/cli/blob/trunk/docs/install_linux.md" target="_blank" rel="noopener noreferrer">cli/cli kurulum sayfası</a>.</p>
+  </div>
+
+  <h4>Git'e kendini tanıt (bir kere yapılır)</h4>
+  <pre><code>git config --global user.name "Ad Soyad"
+git config --global user.email "github-hesabindaki-eposta@ornek.com"
+git config --global init.defaultBranch main</code><button class="copy">Kopyala</button></pre>
+  <p class="m2" style="margin:0">E-postanı herkese açık göstermek istemezsen: GitHub → <i>Settings → Emails → Keep my email addresses private</i>. Orada yazan <code>...@users.noreply.github.com</code> adresini kullan.</p>
+
+  <h4>Kontrol</h4>
+  <pre><code>git --version
+gh --version
+node --version</code><button class="copy">Kopyala</button></pre>
+  <div class="note ok">✔ Üçü de bir sürüm numarası yazdırıyorsa bu adım tamam.</div>
+  <div class="check"><input type="checkbox" id="d1" data-done><label for="d1">Bu adımı bitirdim<small>git, gh ve node çalışıyor.</small></label></div>
+</section>
+
+<!-- ADIM 2 -->
+<section class="step" id="a2" data-step>
+  <div class="sh"><div class="num">2</div><h3>Bir AI ajanı kur</h3><span class="time">~15 dk</span></div>
+  <p class="why">Hepsini kurmak zorunda değilsin. Önerim: bir <b>terminal ajanı (CLI)</b> ve bir <b>editör (IDE)</b>. Terminal ajanı işi yapar, editör sonucu okumana yarar. Hangisini seçersen seç, bu sayfadaki adımlar aynı kalır.</p>
+
+  <h4>TERMİNAL AJANLARI (CLI)</h4>
+
+  <details><summary>Claude Code</summary><div>
+    <p>Claude hesabı gerekir (Pro / Max ya da Console).</p>
+    <div class="os win"><pre><code>irm https://claude.ai/install.ps1 | iex</code><button class="copy">Kopyala</button></pre></div>
+    <div class="os mac lin"><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code><button class="copy">Kopyala</button></pre></div>
+    <p>Terminali yeniden aç, bir klasöre gir, <code>claude</code> yaz. İlk açılışta tarayıcıdan giriş yaparsın.</p>
+    <p class="m2" style="margin:0">Güncel kurulum: <a href="https://docs.claude.com/en/docs/claude-code/overview" target="_blank" rel="noopener noreferrer">docs.claude.com</a></p>
+  </div></details>
+
+  <details><summary>Codex CLI (OpenAI)</summary><div>
+    <p>ChatGPT hesabınla giriş yaparsın. Node.js gerekir (1. adımda kurdun).</p>
+    <pre><code>npm install -g @openai/codex</code><button class="copy">Kopyala</button></pre>
+    <p>Bir klasöre gir, <code>codex</code> yaz, giriş yap.</p>
+    <p class="m2" style="margin:0">Güncel kurulum: <a href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
+  </div></details>
+
+  <details><summary>Antigravity CLI (Google)</summary><div>
+    <div class="os win"><pre><code>irm https://antigravity.google/cli/install.ps1 | iex</code><button class="copy">Kopyala</button></pre></div>
+    <div class="os mac lin"><pre><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code><button class="copy">Kopyala</button></pre></div>
+    <p>Terminali yeniden aç, bir klasöre gir, <code>agy</code> yaz. Tarayıcıda Google hesabınla giriş yap.</p>
+  </div></details>
+
+  <h4>EDİTÖRLER (IDE)</h4>
+
+  <details><summary>Antigravity IDE (Google)</summary><div>
+    <p><a href="https://antigravity.google" target="_blank" rel="noopener noreferrer">antigravity.google</a> adresinden işletim sistemine uygun kurulum dosyasını indir ve kur. Açılışta Google hesabınla giriş yap.</p>
+    <p>Klasör aç: <b>File → Open Folder</b>. Ajan paneli editörün yanında gelir, istemleri oraya yazarsın.</p>
+  </div></details>
+
+  <details><summary>VS Code + ajan eklentisi</summary><div>
+    <p><a href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">code.visualstudio.com</a> adresinden kur. Sol taraftaki <b>Extensions</b> panelinden ajanını ekle: <b>GitHub Copilot</b> (Chat panelinde modu <b>Agent</b> yap), <b>Claude Code</b> ya da <b>Codex</b>.</p>
+    <p>Öğrenci paketin onaylandıysa Copilot'u ücretsiz kullanabilirsin.</p>
+  </div></details>
+
+  <details><summary>Cursor</summary><div>
+    <p><a href="https://cursor.com/download" target="_blank" rel="noopener noreferrer">cursor.com/download</a> adresinden kur, hesabınla giriş yap. Klasörü aç, <b>Agent</b> panelini <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>I</kbd> ile aç. Ücretsiz planın kotası sınırlıdır.</p>
+  </div></details>
+
+  <h4>Dene</h4>
+  <p>Boş bir klasör aç, ajanı o klasörde başlat:</p>
+  <pre><code>mkdir deneme
+cd deneme
+claude</code><button class="copy">Kopyala</button></pre>
+  <p class="m2" style="margin:0">(<code>claude</code> yerine kullandığın aracın komutunu yaz: <code>codex</code>, <code>agy</code>. Editör kullanıyorsan klasörü aç ve ajan paneline yaz.)</p>
+  <p>Ajana şunu yaz:</p>
+  <pre><code>Bu klasörde merhaba.py adında, ekrana "Merhaba AYZEK" yazan bir Python dosyası oluştur.</code><button class="copy">Kopyala</button></pre>
+  <div class="note ok">✔ Ajan klasöründe dosyayı oluşturduysa bu adım tamam. (Python kurulu değilse çalıştırmasını isteme, dosyanın oluşması yeter.)</div>
+  <div class="note warn">Kurulum komutları ve ücretsiz kotalar sık değişir. Çalışmazsa aracın kendi sayfasındaki güncel talimata bak. Bir araçta 10 dakikadan fazla takılma, başka birini dene. İkinci bir ajan kurmak kota bitince de işe yarar.</div>
+  <div class="check"><input type="checkbox" id="d2" data-done><label for="d2">Bu adımı bitirdim<small>En az bir ajan klasörümde dosya oluşturabiliyor.</small></label></div>
+</section>
+
+<!-- ADIM 3 -->
+<section class="step" id="a3" data-step>
+  <div class="sh"><div class="num">3</div><h3>Ajanını GitHub hesabına bağla</h3><span class="time">~5 dk</span></div>
+  <p class="why">Bilgisayarında GitHub'a <b>bir kere</b> giriş yapıyorsun. Bundan sonra kurduğun tüm ajanlar (Claude Code, Codex, Antigravity...) senin hesabınla commit atabilir, push yapabilir, issue açabilir ve projene kart ekleyebilir.</p>
+
+  <h4>3.1 · Giriş yap</h4>
+  <pre><code>gh auth login</code><button class="copy">Kopyala</button></pre>
+  <p>Sorulara şöyle cevap ver (ok tuşlarıyla seç, Enter'la onayla):</p>
+  <ol>
+    <li><code>GitHub.com</code></li>
+    <li>Protokol: <code>HTTPS</code></li>
+    <li><i>Authenticate Git with your GitHub credentials?</i> → <code>Yes</code></li>
+    <li><i>How would you like to authenticate?</i> → <code>Login with a web browser</code></li>
+    <li>Ekranda 8 haneli tek kullanımlık bir kod çıkar. Kopyala, Enter'a bas, açılan sayfaya yapıştır ve onayla.</li>
+  </ol>
+
+  <h4>3.2 · Projects iznini ekle</h4>
+  <p>Varsayılan giriş GitHub Projects'e (görev tahtası) dokunamaz. Backlog kuracağımız için izni ekle:</p>
+  <pre><code>gh auth refresh -s project</code><button class="copy">Kopyala</button></pre>
+  <p>Tarayıcıda yine onay verirsin.</p>
+
+  <h4>3.3 · Kontrol et</h4>
+  <pre><code>gh auth status</code><button class="copy">Kopyala</button></pre>
+  <pre class="out"><code>github.com
+  ✓ Logged in to github.com account KULLANICI_ADIN
+  - Token scopes: 'project', 'repo', ...</code></pre>
+  <p>Kullanıcı adını ve scope listesinde <code>repo</code> ile <code>project</code>'i görmelisin.</p>
+
+  <h4>3.4 · Ajanın da gördüğünü doğrula</h4>
+  <p>Ajanını başlat ve şunu yaz:</p>
+  <pre><code>gh auth status komutunu çalıştır ve sonucu söyle.</code><button class="copy">Kopyala</button></pre>
+  <div class="note ok">✔ Ajan hesabını gösteriyorsa bağlantı tamam. Artık "bu issue'yu aç", "bunu GitHub'a gönder" gibi isteklerini yerine getirebilir.</div>
+  <div class="note warn">Bu güçlü bir yetki. Ajan senin adına GitHub'da işlem yapabiliyor. <a href="#a8">8. adımdaki güvenlik kurallarını</a> mutlaka oku.</div>
+  <div class="check"><input type="checkbox" id="d3" data-done><label for="d3">Bu adımı bitirdim<small><code>gh auth status</code> yeşil ve <code>project</code> yetkisi var.</small></label></div>
+</section>
+
+<!-- ADIM 4 -->
+<section class="step" id="a4" data-step>
+  <div class="sh"><div class="num">4</div><h3>GitHub'da repo aç</h3><span class="time">~5 dk</span></div>
+  <p class="why">Repo, projenin klasörü ve tüm değişiklik geçmişi. Önce küçük bir proje fikri seç. Sunumdaki ürün tuvalinde yazdığın fikir olabilir.</p>
+
+  <h4>Yol 1 · Terminalden (hızlı)</h4>
+  <p>Aşağıdaki <code>benim-projem</code> yerine kendi proje adını yaz (küçük harf, tire ile):</p>
+  <pre><code>mkdir benim-projem
+cd benim-projem
+git init
+echo "# Benim Projem" > README.md
+git add README.md
+git commit -m "İlk commit"
+gh repo create benim-projem --private --source=. --remote=origin --push</code><button class="copy">Kopyala</button></pre>
+
+  <h4>Yol 2 · Tarayıcıdan</h4>
+  <ol>
+    <li>github.com → sağ üstte <b>+</b> → <b>New repository</b></li>
+    <li>Ad ver, <b>Private</b> seç, <b>Add a README</b> kutusunu işaretle → <b>Create repository</b></li>
+    <li>Yeşil <b>Code</b> düğmesinden HTTPS adresini kopyala:</li>
+  </ol>
+  <pre><code>git clone https://github.com/KULLANICI_ADIN/benim-projem.git
+cd benim-projem</code><button class="copy">Kopyala</button></pre>
+
+  <h4>Kontrol</h4>
+  <pre><code>gh repo view --web</code><button class="copy">Kopyala</button></pre>
+  <div class="note ok">✔ Repo tarayıcıda açılıyor ve içinde <code>README.md</code> görünüyorsa tamam.</div>
+  <div class="note info"><b>Private mı Public mi?</b> Önce Private aç. İstediğin zaman <i>Settings → Danger Zone</i> bölümünden Public yapabilirsin.</div>
+  <div class="check"><input type="checkbox" id="d4" data-done><label for="d4">Bu adımı bitirdim<small>Repo hem GitHub'da hem bilgisayarımda var.</small></label></div>
+</section>
+
+<!-- ADIM 5 -->
+<section class="step" id="a5" data-step>
+  <div class="sh"><div class="num">5</div><h3>GitHub Projects ile backlog kur</h3><span class="time">~15 dk</span></div>
+  <p class="why"><b>Backlog</b>, yapılacak işlerin sıralı listesi. GitHub'da bu, <b>Projects</b> özelliğiyle bir Kanban tahtası olur: işler soldan sağa ilerler.</p>
+
+  <h4>5.1 · Proje oluştur</h4>
+  <ol>
+    <li>github.com'da profil resmin → <b>Your projects</b> → <b>New project</b></li>
+    <li>Şablon olarak <b>Board</b> seç, adını yaz (örn. <code>Benim Projem Backlog</code>), <b>Create project</b></li>
+    <li>Varsayılan sütunlar: <b>Todo, In Progress, Done</b>. Başına bir <b>Backlog</b> sütunu ekle (Status alanının seçeneklerine). Sıra şöyle olsun:</li>
+  </ol>
+  <pre class="out"><code>Backlog  →  Todo  →  In Progress  →  Done</code></pre>
+  <details><summary>Terminalden yapmak istersen</summary><div>
+    <pre><code>gh project create --owner "@me" --title "Benim Projem Backlog"</code><button class="copy">Kopyala</button></pre>
+    <p>Çıktıdaki proje numarasını not al, sonra repoya bağla: <code>gh project link NUMARA --repo KULLANICI_ADIN/benim-projem</code></p>
+  </div></details>
+
+  <h4>5.2 · Projeyi repoya bağla</h4>
+  <p>Repo sayfasında <b>Projects</b> sekmesine gir → <b>Link a project</b> → az önce açtığın projeyi seç. Böylece repoda açtığın issue'lar tahtaya kolayca eklenir.</p>
+
+  <h4>5.3 · Otomasyonları aç</h4>
+  <p>Proje sayfasında sağ üst <b>⋯ → Workflows</b> menüsünde şunları etkinleştir:</p>
+  <div class="tw"><table>
+    <tr><th>Otomasyon</th><th>Ne yapar</th></tr>
+    <tr><td>Item added to project</td><td>Yeni eklenen iş otomatik <b>Backlog</b>'a düşer</td></tr>
+    <tr><td>Item closed</td><td>Issue kapanınca kart otomatik <b>Done</b> olur</td></tr>
+    <tr><td>Pull request merged</td><td>PR birleşince kart otomatik <b>Done</b> olur</td></tr>
+  </table></div>
+
+  <h4>5.4 · İki faydalı alan ekle</h4>
+  <p>Tabloda en sağdaki <b>+</b> ile alan ekle:</p>
+  <div class="tw"><table>
+    <tr><th>Alan</th><th>Tip</th><th>Değerler</th></tr>
+    <tr><td>Priority</td><td>Single select</td><td>P0 (acil), P1, P2</td></tr>
+    <tr><td>Size</td><td>Single select</td><td>S (30 dk), M (1–2 saat), L (yarım gün)</td></tr>
+  </table></div>
+
+  <h4>5.5 · Görünümler</h4>
+  <ul>
+    <li><b>Board:</b> sütunlarla günlük kullanım</li>
+    <li><b>Table:</b> liste, öncelik ve boyuta göre sıralamak için (<b>New view</b> ile ekle)</li>
+    <li><b>Roadmap:</b> tarih girersen zaman çizelgesi</li>
+  </ul>
+  <div class="note ok">✔ Repoya bağlı, otomasyonları açık, boş bir tahtan varsa tamam.</div>
+  <div class="check"><input type="checkbox" id="d5" data-done><label for="d5">Bu adımı bitirdim<small>Board'um var ve repoma bağlı.</small></label></div>
+</section>
+
+<!-- ADIM 6 -->
+<section class="step" id="a6" data-step>
+  <div class="sh"><div class="num">6</div><h3>İyi issue nasıl yazılır</h3><span class="time">~20 dk</span></div>
+  <p class="why"><b>Issue</b>, tek bir iş parçası. Kötü yazılmış issue hem seni hem ajanı şaşırtır.</p>
+
+  <h4>Kötü ve iyi karşılaştırma</h4>
+  <div class="tw"><table>
+    <tr><th>Kötü</th><th>İyi</th></tr>
+    <tr><td class="bad">Giriş sayfası</td><td class="good">Kullanıcı e-posta ve şifreyle giriş yapabilmeli</td></tr>
+    <tr><td class="bad">Hataları düzelt</td><td class="good">Boş CSV dosyasında program çöküyor, "dosya boş" uyarısı vermeli</td></tr>
+    <tr><td class="bad">Veritabanı</td><td class="good">Kullanıcıları SQLite tablosuna kaydet (ad, e-posta, kayıt tarihi)</td></tr>
+  </table></div>
+  <div class="note info"><b>Altın kural:</b> Kabul kriterlerini yazamıyorsan issue çok büyüktür. Böl.</div>
+
+  <h4>Her issue'da 3 parça olsun</h4>
+  <ul>
+    <li><b>Ne?</b> Tek cümleyle yapılacak iş.</li>
+    <li><b>Bitti sayılması için:</b> Ölçülebilir kutucuklar (kabul kriterleri).</li>
+    <li><b>Notlar:</b> Hangi dosya, hangi örnek girdi, hangi hata mesajı.</li>
+  </ul>
+
+  <div class="builder" aria-labelledby="b1h">
+    <h4 id="b1h">🛠 Issue üretici</h4>
+    <p class="m2" style="margin:0 0 4px">Alanları doldur, altta hem tarayıcıya yapıştıracağın metni hem de terminal komutunu alırsın.</p>
+    <label for="i-title">Başlık</label>
+    <input type="text" id="i-title" placeholder="Boş CSV dosyası uyarı vermeli" value="Boş CSV dosyası uyarı vermeli">
+    <label for="i-what">Ne?</label>
+    <input type="text" id="i-what" placeholder="Boş dosya verilince program çökmemeli." value="Boş dosya verilince program çökmemeli.">
+    <label for="i-crit">Bitti sayılması için (her satır bir madde)</label>
+    <textarea id="i-crit">Uyarı mesajı ekranda gösteriliyor
+Program hatasız kapanıyor
+Ben kendim çalıştırıp denedim</textarea>
+    <label for="i-notes">Notlar (isteğe bağlı)</label>
+    <input type="text" id="i-notes" placeholder="Test dosyası: veri/bos.csv" value="Test dosyası: veri/bos.csv">
+    <div class="row">
+      <div><label for="i-proj">Proje adın (5. adımda verdiğin)</label><input type="text" id="i-proj" value="Benim Projem Backlog"></div>
+      <div><label for="i-lab">Etiket</label><select id="i-lab"><option>bug</option><option>feature</option><option>docs</option></select></div>
+    </div>
+    <h4 style="color:var(--soft)">Tarayıcı için metin (Issues → New issue)</h4>
+    <pre><code id="o-md"></code><button class="copy">Kopyala</button></pre>
+    <h4 style="color:var(--soft)">Terminal için komut</h4>
+    <pre><code id="o-cmd"></code><button class="copy">Kopyala</button></pre>
+    <p class="m2" style="margin:0">Etiket yoksa komut hata verir. Önce <i>Issues → Labels</i>'tan <code>bug</code>, <code>feature</code>, <code>docs</code> oluştur ya da komuttaki <code>--label</code> kısmını sil.</p>
+  </div>
+
+  <h4>Backlog'u önce AI'a taslak yaptır, sonra sen düzelt</h4>
+  <div class="builder" aria-labelledby="b2h">
+    <h4 id="b2h">🛠 Backlog istemi üretici</h4>
+    <label for="p-idea">Projen ne yapıyor, kim kullanacak? (tek cümle)</label>
+    <input type="text" id="p-idea" value="Öğrencilerin ders notlarını yükleyip ortalamasını ve geçme durumunu gören bir komut satırı programı">
+    <h4 style="color:var(--soft)">1. istem: sadece listele</h4>
+    <pre><code id="o-p1"></code><button class="copy">Kopyala</button></pre>
+    <p class="m2" style="margin:0">Listeyi oku, mantıksız olanı sil, eksik gördüğünü ekle. <b>Sonra</b> ikinci istemi ver:</p>
+    <h4 style="color:var(--soft)">2. istem: onayladıktan sonra aç</h4>
+    <pre><code id="o-p2"></code><button class="copy">Kopyala</button></pre>
+  </div>
+  <div class="note warn"><b>Neden önce listele?</b> Ajanın ürettiği backlog senin kararın değil, onun tahmini. Ürünün ne olacağına <b>sen</b> karar verirsin, ajan sadece yazımı hızlandırır.</div>
+
+  <h4>Etiketleri aç</h4>
+  <p><i>Issues → Labels</i> sayfasından <code>bug</code>, <code>feature</code>, <code>docs</code> etiketlerini (yoksa) oluştur. Her issue'ya bir tane ekle.</p>
+  <div class="note ok">✔ Backlog sütununda <b>5–8 issue</b> var ve her birini başkası okusa ne yapılacağını anlıyorsa tamam.</div>
+  <div class="check"><input type="checkbox" id="d6" data-done><label for="d6">Bu adımı bitirdim<small>Tahtamda en az 5 issue var, hepsinde kabul kriteri yazıyor.</small></label></div>
+</section>
+
+<!-- ADIM 7 -->
+<section class="step" id="a7" data-step>
+  <div class="sh"><div class="num">7</div><h3>Çalışma döngüsü: issue → ajan → doğrulama</h3><span class="time">her issue ~30 dk</span></div>
+  <p class="why">Her iş için aynı döngüyü tekrarlayacaksın. Bu döngüyü bir kere oturtursan proje ne kadar büyük olursa olsun yönetebilirsin.</p>
+
+  <pre class="out"><code>1. Tahtadan bir issue seç, Todo'ya çek
+2. Yeni bir dal aç, ajana bu issue'yu ver
+3. Ajan kodu yazsın
+4. SEN çalıştırıp kabul kriterlerini tek tek kontrol et
+5. Commit, push, PR, birleştir (kart otomatik Done olur)
+6. Sıradaki issue</code></pre>
+
+  <h4>1 · Dal aç</h4>
+  <p>Ana kodu bozmamak için. Numarayı kendi issue numaranla değiştir:</p>
+  <pre><code>git switch -c issue-3-bos-csv</code><button class="copy">Kopyala</button></pre>
+
+  <h4>2 · Ajanı başlat, issue'yu ver</h4>
+  <pre><code>gh issue view 3 ile 3 numaralı issue'yu oku ve kabul kriterlerini karşılayacak şekilde uygula. Önce ne yapacağını 3 maddede yaz, ben onaylayınca başla.</code><button class="copy">Kopyala</button></pre>
+
+  <h4>3 · Doğrula (en önemli adım)</h4>
+  <p>Ajan "bitti" dese bile <b>sen çalıştır</b>. Kabul kriterlerindeki her kutuyu kendi gözünle işaretle. Sınıftaki "kırma yarışı"nı hatırla: boş girdi, yanlış girdi, çok büyük girdi ver, bozmaya çalış.</p>
+
+  <h4>4 · Commit ve push</h4>
+  <pre><code>git add .
+git commit -m "Boş CSV için uyarı eklendi (#3)"
+git push -u origin issue-3-bos-csv</code><button class="copy">Kopyala</button></pre>
+  <p class="m2" style="margin:0">Mesajdaki <code>(#3)</code> commit'i issue'ya bağlar.</p>
+
+  <h4>5 · Pull Request aç ve birleştir</h4>
+  <pre><code>gh pr create --title "Boş CSV için uyarı" --body "Closes #3"
+gh pr merge --squash --delete-branch</code><button class="copy">Kopyala</button></pre>
+  <p>PR açıklamasındaki <code>Closes #3</code> yazısı, birleşince issue'yu <b>kendiliğinden kapatır</b>. 5. adımdaki otomasyon da kartı <b>Done</b>'a taşır.</p>
+
+  <h4>6 · Ana dala dön</h4>
+  <pre><code>git switch main
+git pull</code><button class="copy">Kopyala</button></pre>
+
+  <h4>Ajanla çalışırken altın kurallar</h4>
+  <ul>
+    <li><b>Küçük iş ver.</b> "Tüm uygulamayı yaz" yerine "şu issue'yu yap".</li>
+    <li><b>Önce plan iste.</b> "Başlamadan ne yapacağını yaz" demek hataları baştan yakalar.</li>
+    <li><b>Her issue'dan sonra commit at.</b> Bozulursa geri dönersin.</li>
+    <li><b>Anlamadığın kodu kabul etme.</b> "Bu satır ne yapıyor, basitçe anlat" diye sor. Öğrenmek için buradasın.</li>
+    <li><b>Hata alırsan</b> hata mesajının tamamını ajana yapıştır.</li>
+  </ul>
+  <div class="note ok">✔ En az 1 issue tahtada Done'a ulaştıysa ve repoda bir commit/PR görünüyorsa tamam.</div>
+  <div class="check"><input type="checkbox" id="d7" data-done><label for="d7">Bu adımı bitirdim<small>İlk issue'mu ajanla bitirdim, PR ile birleştirdim, kart Done'a geçti.</small></label></div>
+</section>
+
+<!-- ADIM 8 -->
+<section class="step" id="a8" data-step>
+  <div class="sh"><div class="num">8</div><h3>Sorun giderme ve güvenlik</h3><span class="time">oku</span></div>
+  <p class="why">Takılınca önce buraya bak. Güvenlik kurallarını ise takılmasan da oku.</p>
+
+  <h4>Sık karşılaşılan sorunlar</h4>
+  <details><summary>"command not found" / "tanınmıyor" yazıyor</summary><div>
+    <p>Terminali tamamen kapat, yeniden aç. Kurulumdan hemen sonra yeni komutlar eski pencerede tanınmaz. Olmadıysa aracı yeniden kur.</p></div></details>
+  <details><summary><code>gh: To use GitHub CLI, run: gh auth login</code></summary><div>
+    <p>Giriş yapmamışsın. <code>gh auth login</code> çalıştır (3. adım).</p></div></details>
+  <details><summary><code>gh project ...</code> veya <code>--project</code> yetki hatası veriyor</summary><div>
+    <p><code>gh auth refresh -s project</code> çalıştır, tarayıcıda onay ver.</p></div></details>
+  <details><summary><code>git push</code> kullanıcı adı ve şifre soruyor</summary><div>
+    <p><code>gh auth login</code> sırasında "Authenticate Git" sorusuna <b>Yes</b> demeyi atlamışsın. Şunu çalıştır:</p>
+    <pre><code>gh auth setup-git</code><button class="copy">Kopyala</button></pre></div></details>
+  <details><summary><code>Permission denied (publickey)</code></summary><div>
+    <p>Repo adresi SSH. HTTPS'e çevir:</p>
+    <pre><code>git remote set-url origin https://github.com/KULLANICI_ADIN/REPO_ADI.git</code><button class="copy">Kopyala</button></pre></div></details>
+  <details><summary><code>Updates were rejected</code> (push hatası)</summary><div>
+    <p>GitHub'da senin bilgisayarında olmayan değişiklik var. Önce <code>git pull</code>, sonra tekrar <code>git push</code>.</p></div></details>
+  <details><summary><code>npm install -g</code> izin hatası veriyor</summary><div>
+    <p>macOS ve Linux'ta <code>sudo</code> ile zorlamaya çalışma. <a href="https://docs.npmjs.com/resolving-eacces-permissions-errors-when-installing-packages-globally" target="_blank" rel="noopener noreferrer">npm'in resmi çözümüne</a> bak ya da başka bir ajan kur.</p></div></details>
+  <details><summary>Ajan "kota doldu" diyor</summary><div>
+    <p>Kota sıfırlanana kadar başka bir ajana geç. İki ajan kurmanın nedeni bu.</p></div></details>
+  <details><summary>Ajan yanlış şey yaptı, projeyi bozdu</summary><div>
+    <p>Son commit'ten sonraki değişiklikleri atmak için: <code>git restore .</code>. Bu yüzden her issue'dan sonra commit atmak önemli. Yeni bir dalda çalışıyorsan ana kodun zaten güvende.</p></div></details>
+
+  <h4>Güvenlik kuralları</h4>
+  <ol>
+    <li><b>Şifre, API anahtarı, token asla koda yazılmaz.</b> Ajan bile olsa yazdırma. Gizli şeyler <code>.env</code> dosyasında durur ve <code>.env</code> <code>.gitignore</code>'a eklenir.</li>
+    <li><b>Ajanın komutlarını okumadan onaylama.</b> Terminal ajanları komut çalıştırmadan önce izin ister. <code>rm -rf</code>, <code>git push --force</code>, <code>sudo</code>, <code>curl ... | sh</code> gibi satırlarda dur ve ne yaptığını sor.</li>
+    <li><b>"Her şeye izin ver" modlarını</b> (örn. <code>--dangerously-skip-permissions</code>, <code>--yolo</code>) şimdilik kullanma. Ne yaptığını bilmeden çalışan bir ajan dosyalarını silebilir.</li>
+    <li><b>Bilmediğin repoyu ajanla açma.</b> İnternetten indirdiğin projenin içindeki gizli talimatlar ajanı yönlendirebilir.</li>
+    <li><b>Önce Private repo.</b> Public yaptığında geçmişte yanlışlıkla girip sildiğin bir şifre bile görünür kalır.</li>
+    <li><b>Derslerde ajan kullanımının kuralları</b> dersi veren hocaya göre değişir. Önce sor, sonra kullan.</li>
+  </ol>
+  <div class="check"><input type="checkbox" id="d8" data-done><label for="d8">Bu adımı bitirdim<small>Güvenlik kurallarını okudum.</small></label></div>
+</section>
+
+<section aria-labelledby="fin-h">
+  <h2 id="fin-h">Son <em>kontrol listesi</em></h2>
+  <p class="sub">Hepsini işaretlersen: fikir → backlog → ürün akışını kendi başına çalıştırabiliyorsun demektir. Bundan sonrası tekrar: sıradaki issue.</p>
+  <ul class="fin" id="fin">
+    <li><input type="checkbox" id="f1" data-f><label for="f1">GitHub hesabım var, iki adımlı doğrulama açık</label></li>
+    <li><input type="checkbox" id="f2" data-f><label for="f2"><code>git</code>, <code>gh</code>, <code>node</code> çalışıyor</label></li>
+    <li><input type="checkbox" id="f3" data-f><label for="f3">En az 1 AI ajanı kurulu ve dosya oluşturabiliyor</label></li>
+    <li><input type="checkbox" id="f4" data-f><label for="f4"><code>gh auth status</code> yeşil ve <code>project</code> yetkisi var</label></li>
+    <li><input type="checkbox" id="f5" data-f><label for="f5">Kendi reposu var, bilgisayarımda da kopyası var</label></li>
+    <li><input type="checkbox" id="f6" data-f><label for="f6">GitHub Projects'te Board'um var, repoya bağlı, otomasyonlar açık</label></li>
+    <li><input type="checkbox" id="f7" data-f><label for="f7">En az 5 issue'm var, hepsinde kabul kriteri yazıyor</label></li>
+    <li><input type="checkbox" id="f8" data-f><label for="f8">Bir issue'yu ajanla bitirdim, PR ile birleştirdim, kart Done'a geçti</label></li>
+  </ul>
+</section>
+
+<section id="sozluk" aria-labelledby="soz-h">
+  <h2 id="soz-h">Duyacağın <em>kelimeler</em></h2>
+  <dl>
+    <div><dt>Repo</dt><dd>Proje klasörü ve tüm değişiklik geçmişi.</dd></div>
+    <div><dt>Commit</dt><dd>Geçmişe kaydedilen değişiklik paketi. Oyundaki kayıt noktası gibi: bozulursa geri dönersin.</dd></div>
+    <div><dt>Branch (dal)</dt><dd>Ana kodu bozmadan denemek için açılan ayrı kopya.</dd></div>
+    <div><dt>Push / Pull</dt><dd>Değişiklikleri GitHub'a gönder / GitHub'dan al.</dd></div>
+    <div><dt>Issue</dt><dd>Tek bir iş, hata veya fikir kaydı.</dd></div>
+    <div><dt>Pull Request (PR)</dt><dd>"Bu dalı ana koda birleştirelim" önerisi.</dd></div>
+    <div><dt>Backlog</dt><dd>Henüz yapılmamış işlerin sıralı listesi.</dd></div>
+    <div><dt>Kabul kriteri</dt><dd>"Bu iş bitti" diyebilmek için kontrol edilecek maddeler.</dd></div>
+    <div><dt>CLI</dt><dd>Komut satırı arayüzü: terminalden kullanılan araç.</dd></div>
+    <div><dt>IDE</dt><dd>Kod yazma ortamı (editör).</dd></div>
+    <div><dt>AI ajanı</dt><dd>Dosya okuyup yazabilen, komut çalıştırabilen yapay zeka aracı.</dd></div>
+  </dl>
+</section>
+
+</div></main>
+<footer>AYZEK · Algoritma ve Yapay Zeka Topluluğu · 2026–2027<br><a href="index.html">Başlangıç paketi</a> · <a href="urun-tuvali.html">Ürün tuvali</a> · Bu sayfa verilerini hiçbir yere göndermez.</footer>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* işletim sistemi */
+  var tabs = $$('.tab');
+  function setOS(os) {
+    document.body.setAttribute('data-os', os);
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-os') === os ? 'true' : 'false'); });
+    try { localStorage.setItem('ayzek-yh-os', os); } catch (e) {}
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { setOS(t.getAttribute('data-os')); }); });
+  var ua = (navigator.userAgent || '').toLowerCase(), os = 'win';
+  if (ua.indexOf('mac') > -1 && ua.indexOf('mobile') < 0) os = 'mac'; else if (ua.indexOf('linux') > -1 && ua.indexOf('android') < 0) os = 'lin';
+  try { os = localStorage.getItem('ayzek-yh-os') || os; } catch (e) {}
+  setOS(os);
+
+  /* kopyala */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.copy') : null;
+    if (!b) return;
+    var code = b.parentNode.querySelector('code');
+    var txt = code ? code.textContent : '';
+    var done = function (ok) { var o = 'Kopyala'; b.textContent = ok ? 'Kopyalandı' : 'Elle kopyala'; setTimeout(function () { b.textContent = o; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+
+  /* ilerleme */
+  var KEY = 'ayzek-yol-haritasi-v1', st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  var dones = $$('[data-done]'), fins = $$('[data-f]');
+  function upd() {
+    var n = 0;
+    dones.forEach(function (c) {
+      if (c.checked) n++;
+      var step = c.closest('.step'); if (step) step.classList.toggle('isdone', c.checked);
+      var m = $('#map [data-for="' + step.id + '"]'); if (m) m.parentNode.classList.toggle('done', c.checked);
+    });
+    $('#pg').textContent = n + ' / ' + dones.length;
+    $('#bar').style.width = (n / dones.length * 100) + '%';
+  }
+  dones.concat(fins).forEach(function (c) {
+    c.checked = !!st[c.id];
+    c.addEventListener('change', function () { st[c.id] = c.checked; save(); upd(); });
+  });
+  upd();
+
+  /* issue üretici */
+  function clean(s) { return String(s).replace(/["`$\\]/g, "'").trim(); }
+  function buildIssue() {
+    var title = clean($('#i-title').value) || 'Başlık';
+    var what = clean($('#i-what').value) || 'Yapılacak iş';
+    var crit = $('#i-crit').value.split('\n').map(clean).filter(Boolean);
+    var notes = clean($('#i-notes').value);
+    var proj = clean($('#i-proj').value);
+    var lab = $('#i-lab').value;
+    var md = '## Ne?\n' + what + '\n\n## Bitti sayılması için\n' + crit.map(function (c) { return '- [ ] ' + c; }).join('\n') + (notes ? '\n\n## Notlar\n' + notes : '');
+    var cmd = 'gh issue create --title "' + title + '" --label "' + lab + '"' + (proj ? ' --project "' + proj + '"' : '') + ' --body "' + md + '"';
+    $('#o-md').textContent = md;
+    $('#o-cmd').textContent = cmd;
+  }
+  ['i-title', 'i-what', 'i-crit', 'i-notes', 'i-proj', 'i-lab'].forEach(function (id) { $('#' + id).addEventListener('input', buildIssue); });
+  buildIssue();
+
+  /* backlog istemi */
+  function buildPrompt() {
+    var idea = $('#p-idea').value.trim() || '[projeni tek cümleyle yaz]';
+    $('#o-p1').textContent = 'Projem: ' + idea + '.\nBu proje için 6 adet issue öner. Her biri küçük (en fazla 1–2 saatlik), tek başına test edilebilir ve kabul kriterleri olan bir iş olsun. Önce sadece listele, henüz GitHub\'da issue açma.';
+    $('#o-p2').textContent = 'Bu listeyi onayladım. gh issue create ile her birini bu repoda aç ve "' + (($('#i-proj').value || 'Benim Projem Backlog').replace(/["`$\\]/g, '')) + '" projesine ekle. Her issue\'nun gövdesinde "Ne?", "Bitti sayılması için" ve "Notlar" başlıkları olsun.';
+  }
+  $('#p-idea').addEventListener('input', buildPrompt);
+  $('#i-proj').addEventListener('input', buildPrompt);
+  buildPrompt();
+})();
+</script>
+</body>
+</html>
